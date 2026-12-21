@@ -1,0 +1,100 @@
+.scene.end9{background-image:url(../art/end9.webp)}
+.scene.end10{background-image:url(../art/end10.webp)}
+.scene.end11{background-image:url(../art/end11.webp)}
+.scene.end12{background-image:url(../art/end12.webp)}
+.scene.end13{background-image:url(../art/end13.webp);background-position:67% center}
+.scene.end14{background-image:url(../art/end14.webp)}
+/* Keep the image under the voice. The text column grows up from the bottom inset. */
+#vision{position:absolute;inset:0;isolation:isolate;z-index:2;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:#040609;color:#f9f2e4}
+#app[data-vision] :is(#world,#rain,#shade){visibility:hidden}
+#studio{width:100%;height:100%;min-height:0;position:relative;touch-action:none;cursor:pointer}
+#drawing{position:absolute;inset:0 0 auto;display:block;width:100%;height:calc(100% + min(16dvh,114px));pointer-events:none}
+#studio:after{content:"";position:absolute;inset:0 0 calc(-1 * min(16dvh,114px));pointer-events:none;background:linear-gradient(#02050b80,#0000 20%),linear-gradient(to top,#040609,#040609de 11%,#04060913 28%,transparent 40%)}
+#caption{position:relative;margin:0 auto;width:min(100%,624px);padding:0 max(var(--sides),6vw) var(--safe);display:flex;flex-direction:column;gap:5px;text-shadow:0 2px 5px #000,0 0 14px #000}
+#voice{display:flex;align-items:center;gap:12px;letter-spacing:.23em;font:600 15px/1.5 var(--serif);color:#ffb8a1}
+#voice[data-voice=self]{color:#ebd3ac}
+#voice:before{content:"";height:6px;width:6px;background:currentColor;transform:rotate(45deg);box-shadow:0 0 12px currentColor;margin-left:2px}
+#voice:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,currentColor,transparent 84%);opacity:.48}
+#speech{white-space:pre-line;font-size:clamp(1.12rem,2.25dvh,1.38rem);line-height:1.77;letter-spacing:.035em;margin:2px 0 11px;min-height:5.31em;line-break:strict;overflow-wrap:anywhere}
+.big #speech{font-size:1.36rem}
+#caption .verbs,#caption .credits{display:flex;justify-content:space-between;gap:8px}
+#caption .verbs button{flex:1;position:relative;padding:9px 12px;min-height:52px;line-height:1.45;color:#ffe6be;font-weight:600;letter-spacing:.085em;font-size:1.08rem;background:radial-gradient(ellipse at 50% 140%,#9e61354a,transparent 79%),linear-gradient(90deg,transparent,#b78d5120,transparent);border-block:1px solid;border-image:linear-gradient(90deg,#98703e00,#b89262 21%,#e2caa6 50%,#b89262 79%,#98703e00) 1}
+#caption .verbs button:after{content:"";width:.42em;height:.42em;transform:rotate(45deg);border:solid currentColor;border-width:1px 1px 0 0}
+#caption .verbs:has(#vAlt:not([hidden])) button{letter-spacing:.01em;font-size:1rem;padding-inline:3px;gap:.4em}
+#caption .credits button{color:#c3c2bf;letter-spacing:.025em;font-size:14px;gap:5px;min-height:44px}
+#vision.last #speech{color:#ffdfc2}
+#vision.busy .verbs button,#vision.busy :is(#vHist,#vEnd){opacity:.42;pointer-events:none}
+#vision.last #voice{color:#ffac95}
+#app:is([data-place=turn],[data-place=orient],[data-place=door]) #play #page #words .jp-line,
+#app:is([data-place=turn],[data-place=orient],[data-place=door]) #play :is(#words,#page,#speaker){animation:none!important;opacity:1}
+#app.listening #next{opacity:.35}
+#app:not(.daytime):not(.cinema)[data-mode=play] #play #page{background:linear-gradient(155deg,#0a1219f2,#06090eed 70%);border:0;border-top:1px solid #b49f7b7d;border-radius:2px;box-shadow:0 -18px 50px #03080b66,0 22px 55px #0009}
+#app:not(.daytime) #play #page .choice{border:0;border-top:1px solid #b49f7b59;border-radius:1px;background:linear-gradient(105deg,#ae8c5824,#a5825d0b);box-shadow:none}
+#app:not(.daytime) #play #page .choice:before{width:6px;height:6px;background:#bfa16d;border-color:#f1d5b2;box-shadow:0 0 12px #ebd7a344}
+#app #stage .trace{position:absolute;inset:0;background:var(--photo) center 47%/cover;mask-image:linear-gradient(#000 60%,#0004);box-shadow:inset 0 0 80px #01040999}
+#app #stage .trace:after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,transparent 24%,transparent 48%,#020506e0 92%)}
+@media(max-height:700px){
+ #caption{gap:2px}
+ #speech{line-height:1.55;min-height:4.65em;margin:0 0 6px;font-size:1.04rem}
+ .big #speech{font-size:1.15rem}
+ #caption .verbs button{min-height:46px;font-size:1rem}
+}
+@media(max-width:365px){
+ #caption{padding-inline:15px}
+ #caption .credits button{letter-spacing:0;font-size:13px}
+ #caption .verbs:has(#vAlt:not([hidden])) button{font-size:.9rem}
+}
+@media(min-aspect-ratio:6/5) and (max-height:650px){
+ #vision{grid-template-columns:46% 54%;grid-template-rows:100%}
+ #drawing{height:100%}
+ #studio:after{inset:0;background:linear-gradient(90deg,transparent 69%,#040609)}
+ #caption{align-self:center;max-height:100%;overflow:auto;padding:calc(var(--top) + 46px) var(--sides) 6px 0}
+ #speech,.big #speech{min-height:3.4em;line-height:1.48;font-size:1rem}
+}
+@media(min-width:680px) and (min-height:651px){
+ #vision{max-width:min(100%,78vh);margin:auto;box-shadow:0 0 80px #000}
+ #caption{padding-inline:28px}
+}
+#sheet .ifNote{font-size:.94rem;color:#c7d2d7;margin:.3em 0 1em}
+#sheet #another{color:#f5d6a3;letter-spacing:.04em;border-color:#c6a274}
+#app #page #recallVow{font-size:.88rem;color:#eac699;letter-spacing:.02em}
+#app[data-place=another] .readBar,#app[data-place=truck] .readBar,#app[data-place=leave] .readBar{justify-content:space-between}
+#app[data-place=another] #status,#app[data-place=remember] #status{font-size:1rem}
+#app[data-place=recall] #world .scene{background-position:36% 42%}
+#app[data-place=mom][data-part="7"] #words,#app[data-place=mom][data-part="9"] #words,#app[data-place=awake][data-part="3"] #words,#app[data-place=asleep][data-part="3"] #words{color:#ffdbac;letter-spacing:.065em}
+#app[data-place=mom][data-part="9"] #words{animation:heardAgain 1s both}
+@keyframes heardAgain{from{opacity:.12;letter-spacing:.12em}}
+#app #page #inspect{padding:0 .53em;color:#ffdc99;font-size:1rem;letter-spacing:.02em;line-height:1.5;border-bottom:1px solid #967a52}
+#app #page .readBar:has(#inspect){gap:2px;justify-content:space-between}
+#app #page .readBar:has(#inspect) button{letter-spacing:0}
+#app:is([data-place=letters],[data-place=years],[data-place=echo]) #words{position:relative}
+#app #words .sign-hint{left:0;right:0;width:auto}
+#app #words .sign{max-width:100%}
+@media(max-width:370px){
+ #app #page #inspect{font-size:.91rem;padding:0 2px}
+ #app #page .readBar:has(#inspect) button:not(#inspect){font-size:.875rem;gap:.18em}
+}
+#app[data-place="keep"] #next{font-size:.91rem}
+#app[data-vision="11"] #vision[data-step="2"] #voice{color:#e1e4ec}
+#app[data-vision="12"] #vision.last #speech{letter-spacing:.05em}
+
+#sheet .rest{padding:.75em 0;border-bottom:1px solid #b79e752f}
+#sheet .rest p{white-space:pre-line;line-height:1.74;margin:5px 0 0}
+#sheet .rest small{color:#d7bb8c}
+#app #page .readBar:has(#inspect){display:grid;grid-template-columns:auto 1fr auto;gap:3px;align-items:center}
+#app #page .readBar:has(#inspect) button{font-size:clamp(13px,3.75vw,16px);padding:3px;gap:4px}
+#app #page .readBar:has(#inspect) #inspect{justify-self:center;font-size:clamp(14px,3.84vw,17px);max-width:100%;text-wrap:balance}
+#app #page .readBar:has(#inspect) #hist svg{width:1.05em}
+#app[data-place=recall] #visitor{position:absolute;width:min(92vw,55dvh)!important;height:auto!important;top:32%!important;left:-24%!important;filter:brightness(.58) contrast(1.1);mask-image:linear-gradient(black 44%,transparent 92%);animation:earsFold 1.74s ease-out both}
+@keyframes earsFold{from{transform:rotate(4deg)}to{transform:translateY(6%) rotate(-8deg)}}
+#app[data-place=recall]:is(.still,.no-visitor-motion) #visitor{animation:none}
+#app:is([data-place=orient],[data-place=turn],[data-place=door]) #visitor{left:50%!important;transform:translateX(-50%)}
+#app[data-place=photo][data-part="2"] .trace{background-size:390% auto;background-position:77% 86%}
+#app[data-place=food][data-part="2"] .trace{background-position:center 31%;background-size:100% auto;background-color:#05090c;background-repeat:no-repeat}
+@media (max-height:680px){
+ #app #page .readBar:has(#inspect) #hist svg{display:none}
+}
+
+
+#app[data-vision] .orb{color:#faeed8;background:#070a0c72;border:1px solid #e6dbc277;box-shadow:none}
+#app[data-vision] .orb svg{stroke:currentColor}

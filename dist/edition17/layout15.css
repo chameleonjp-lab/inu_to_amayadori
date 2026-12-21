@@ -1,0 +1,107 @@
+/* The visible viewport follows the browser chrome and in-app sheets. */
+:root{--winH:100vh;--winH:100dvh;--winW:100vw;--insetT:env(safe-area-inset-top,0px);--insetB:env(safe-area-inset-bottom,0px)}
+body{height:var(--winH);width:var(--winW)}
+#app{width:var(--winW);height:var(--winH);top:var(--winTop,0px);left:var(--winLeft,0px);right:auto;bottom:auto}
+#app #sheet{max-height:calc(var(--winH) - var(--top) - var(--safe));overflow-y:auto;overflow-x:hidden;scroll-padding-block:10px}
+#app #sheet h2{font-size:clamp(1.12rem,5.2vw,1.35rem)}
+#app #sheet .row{gap:6px;min-height:48px}
+#app #sheet .row span{flex-shrink:0;letter-spacing:.02em}
+#app #tools{gap:9px}
+#app #tools #resumeNoise{position:static;display:inline-flex;letter-spacing:0;padding:0 8px;font-size:13px;line-height:1.16;max-width:63px;min-width:48px;white-space:normal;box-shadow:0 3px 8px #0002}
+#app.daytime #tools #resumeNoise{background:#fffaf0;border:2px solid white;color:#065462;font-weight:800}
+#app:not([data-mode=home]) #shareHome{display:none}
+#app[data-mode=home]{--home-gap:clamp(11px,calc(var(--winH)*.017),16px);--safeHomeT:max(12px,calc(var(--insetT) + 6px));--safeHomeB:max(17px,calc(var(--insetB) + 9px),calc(var(--winH)*.032));--padX:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+#app[data-mode=home] header,#app[data-mode=end] header{top:var(--safeHomeT,max(10px,calc(var(--insetT) + 4px)));left:var(--padX,var(--sides));right:var(--padX,var(--sides))}
+#app[data-mode=home] #tools{padding:0;width:100%;pointer-events:none}
+#app[data-mode=home] #tools>*{pointer-events:auto}
+#app[data-mode=home] #shareHome{margin-right:auto}
+#app[data-mode=home] #tools button,#app[data-mode=end] #tools button{width:44px;height:44px;min-height:44px}
+#app[data-mode=home] #tools #resumeNoise{width:63px}
+#app[data-mode=home] #home .menu{position:absolute;inset:calc(var(--safeHomeT) + 52px) var(--padX) var(--safeHomeB);width:auto;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:var(--home-gap);padding:0;margin:0}
+#app[data-mode=home] #home .menu h1{display:flex;align-items:flex-start;position:static;transform:none;flex:1 1 auto;min-height:0;margin:0;width:min(97%,calc(var(--winH)*.51),570px)}
+#app[data-mode=home] #home .menu h1 img{object-fit:contain;object-position:center top;max-height:100%;width:100%;height:100%}
+#app[data-mode=home] #home .menu #startArea{gap:var(--home-gap);width:min(90%,352px);margin:0;flex:none}
+#app[data-mode=home] #home .menu #startArea button{min-height:44px;margin:0;box-sizing:border-box;line-height:1.2;min-width:0}
+#app[data-mode=home] #home .menu #startArea .brush{width:100%;height:clamp(50px,calc(var(--winH)*.082),68px)}
+#app[data-mode=home] #home .menu #startArea .plain{width:93%;height:clamp(44px,calc(var(--winH)*.061),52px)}
+#app[data-mode=home] #home .menu nav{flex:none;margin:0;padding:0;gap:0;display:grid;grid-template-columns:1fr 1px 1fr;width:min(85%,312px)}
+#app[data-mode=home] #home .menu nav button{padding:0 5px;min-width:0;min-height:44px;font-size:clamp(15px,4vw,17px);letter-spacing:.025em}
+#app[data-mode=home] #home .menu nav i{width:1px;align-self:center}
+#app[data-mode=home] #notice{bottom:42%;pointer-events:none}
+#app[data-mode=home] .scene.cover{background-size:cover;background-position:50% 48%;background-image:url(../art/sunny-tall.webp)}
+@media (min-aspect-ratio:1/1){
+ #app[data-mode=home] .scene.cover{background-position:70% 52%;background-image:url(../art/sunny.webp)}
+ #app[data-mode=home] #home .menu{right:auto;width:min(calc(var(--winW)*.54 - var(--padX)),735px);left:calc(var(--padX) + 1.5vw);justify-content:center}
+ #app[data-mode=home] #home .menu h1{width:min(100%,calc(var(--winH)*.88));flex:0 1 auto;height:calc(var(--winH)*.51);align-items:center}
+ #app[data-mode=home] #home .menu h1 img{object-position:center}
+}
+@media (min-aspect-ratio:1/1) and (max-height:530px){
+ #app[data-mode=home]{--home-gap:9px;--safeHomeT:max(7px,var(--insetT));--safeHomeB:max(10px,calc(var(--insetB) + 4px))}
+ #app[data-mode=home] #tools{width:auto}
+ #app[data-mode=home] #home .menu{top:var(--safeHomeT);left:var(--padX);width:min(55vw,calc(63vw - var(--padX)))}
+ #app[data-mode=home] #home .menu #startArea .brush{height:46px}
+ #app[data-mode=home] #home .menu #startArea{gap:9px;width:min(100%,343px)}
+ #app[data-mode=home] #home .menu nav{width:min(100%,288px)}
+}
+@media (max-height:520px) and (max-aspect-ratio:999/1000){
+ #app[data-mode=home] #home .menu h1{max-height:32%}
+ #app[data-mode=home] #home .menu{justify-content:space-between}
+}
+#app[data-mode=end] #result{padding:max(63px,calc(var(--insetT) + 59px)) var(--sides) max(13px,calc(var(--insetB) + 6px));display:flex;align-items:center;overflow-y:auto;overscroll-behavior:contain}
+#app[data-mode=end] #result .ending{max-height:none;overflow:visible;padding:0;margin:auto;width:min(100%,490px)}
+#result .endStory{padding-top:6px}
+#result .endChoices{display:grid;gap:9px;justify-items:center;margin:auto;width:min(100%,368px)}
+#result .endChoices button{margin:0;min-height:46px;letter-spacing:.055em;line-height:1.25}
+#result .endChoices .brush{width:min(94%,336px);aspect-ratio:auto;height:53px;font-size:1.17rem}
+#result .endChoices .plain{width:100%;margin:0}
+#result .endbuttons{display:grid;grid-template-columns:1.1fr 1fr;gap:6px;width:100%;margin:0;border-top:1px solid #f8e6c451;padding-top:5px}
+#result .endbuttons .textbtn{font-size:clamp(.9rem,3.75vw,1rem);letter-spacing:0;gap:.35em;padding:0}
+#app #result #shareEnd{width:min(94%,328px);border:1px solid #ffffffc4;background:#070709e8;color:#fff;border-radius:28px;font-family:system-ui,sans-serif;font-weight:700;gap:10px;letter-spacing:.055em;font-size:16px;box-shadow:0 2px 10px #0003;text-shadow:none}
+#shareEnd svg,#shareHome svg{stroke-width:1.95}
+#result .endStory p{max-width:26em;margin:.65em auto;line-height:1.72}
+#result .endStory h2{margin:.5em 0;line-height:1.4}
+#app #result .endStory .fin{margin:14px auto 24px}
+#app[data-mode=end] #result .endStory .seal{margin-bottom:19px}
+@media(max-height:735px){
+ #app[data-mode=end] #result .endStory .seal{width:38px;height:38px;font-size:1.28rem;margin:0 auto 12px}
+ #app[data-path=true] #result .endStory .seal{font-size:.83rem}
+ #app #result .endStory h2{margin:.28em auto;font-size:clamp(24px,6.8vw,30px)}
+ #app #result .endStory p{font-size:1rem;line-height:1.62;margin:.4em auto}
+ #app.big #result .endStory p{font-size:1.125rem}
+ #app #result .endStory .fin{margin:8px auto 14px}
+ #app #result .endChoices{gap:6px}
+ #app #result .endChoices button{min-height:44px}
+ #app #result .endChoices .brush{height:47px}
+}
+@media(min-aspect-ratio:6/5) and (max-height:600px){
+ #app[data-mode=end] #result{padding-top:max(61px,calc(var(--insetT) + 56px))}
+ #app[data-mode=end] #result .ending{width:min(100%,888px);display:grid;grid-template-columns:1fr 1fr;gap:3.4vw;align-items:center}
+ #app[data-mode=end] #result .endStory{padding:9px 0}
+ #app[data-mode=end] #result .endbuttons .textbtn{font-size:14px}
+ #app[data-mode=end] #result .endbuttons{gap:2px}
+ #app[data-mode=end] #result .endChoices{width:min(100%,330px)}
+}
+#app #sheet:has(.post15){font-family:"Amayadori Maru","Hiragino Maru Gothic ProN",system-ui,sans-serif;color:#094f59;color-scheme:light;background:#fbf9ec;border:3px solid #fff;border-radius:23px;padding:12px 16px 18px;max-width:528px;width:min(94vw,528px);text-shadow:none}
+#app #sheet:has(.post15):before{display:none}
+#app #sheet:has(.post15) h2{margin:0 0 9px;font-weight:700;letter-spacing:.035em;line-height:1.25;color:#084e56}
+#app #sheet:has(.post15) h2 button{min-height:44px;margin-right:-5px}
+#app #sheet:has(.post15) svg{color:#065462}
+.post15{display:grid;gap:10px}
+.postPicture{display:grid;place-items:center;overflow:hidden;background:#e1f0ef;border-radius:12px;aspect-ratio:1200/630;width:100%}
+#app #sheet #postImage{width:100%;height:auto;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.post15 :is(button,a){display:flex;align-items:center;justify-content:center;min-height:46px;letter-spacing:.015em;line-height:1.25;font-size:16px;border-radius:25px;text-decoration:none;text-align:center;font-weight:700;padding:6px}
+#app #sheet #sendImage{background:#f15644;color:white;border:2px solid white;box-shadow:0 3px 0 #c34a37}
+#app #sheet #sendImage:disabled{opacity:.58}
+.postActions{display:flex;gap:8px}
+.postActions a{flex:1 1 auto}
+#postX{background:#000;color:white}
+#saveImage{background:#09686b;color:#fff}
+#app #sheet #copyPost{background:#fff;border:1px solid #95bfb7;color:#095961}
+#app #sheet .how15,#app #sheet #postStatus{margin:0;letter-spacing:.025em;font-size:14px;line-height:1.62;color:#29595d}
+#app #sheet #postStatus:empty{display:none}
+.post15 textarea{display:block;width:100%;height:9em;font:16px/1.45 system-ui}
+
+#app[data-mode=home][data-poster=tall] #home .menu h1 img{max-height:max(76px,calc(var(--earTop) - var(--safeHomeT) - 65px))}
+#app[data-mode=home][data-poster=tall] .scene.cover{background-image:url(../art/sunny-tall.webp);background-size:cover!important;background-position:50% 45%!important}
+#app[data-mode=home][data-poster=wide] .scene.cover{background-image:url(../art/sunny.webp);background-size:cover!important;background-position:63% 47%!important}
+@media (max-width:360px){#app #tools #resumeNoise{font-size:12px;max-width:57px;padding-inline:3px}}

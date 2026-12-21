@@ -1,0 +1,112 @@
+/* All camera moves take place inside the same square. The floor line stays fixed. */
+#app #world .plate[data-room]{background:none}
+.roomFrame,.roomFrame .item,.hallInset,.held,.doppel{position:absolute;background-repeat:no-repeat;background-size:100% 100%;pointer-events:none}
+.hallInset{left:23%;top:8.4%;width:54%;height:58.6%;mask:linear-gradient(to bottom,transparent,#000 3% 96%,transparent);box-shadow:inset 0 0 12px #090609}
+.roomFrame.night{filter:brightness(.63) saturate(.68)}
+#app:not(.warm) .roomFrame:not(.night){filter:saturate(.85)}
+.roomFrame .item,.held{filter:drop-shadow(0 4px 4px #090604b8)}
+.roomFrame .visitor{width:44%;aspect-ratio:941/1672;left:28%;bottom:1.1%;isolation:isolate;filter:drop-shadow(0 4px 4px #030208ab)}
+.visitor:before,.visitor:after{content:"";position:absolute}
+.visitor:before{inset:0;background:url(../art/vertical.webp) center/100% 100%;-webkit-mask:url(../art/visitor-mask.svg) center/100% 100%;mask:url(../art/visitor-mask.svg) center/100% 100%}
+.visitor:after{inset:78% 5% 14%;z-index:-1;background:radial-gradient(ellipse,#100603df,transparent 70%)}
+.visitor .ear-shade{display:none}
+.roomFrame .rearDog{width:38%;height:53%;bottom:14%;left:35%}
+.roomFrame.departing .rearDog{width:25%;height:35%;bottom:26%;left:43%}
+.roomFrame.leaving .rearDog{width:24%;height:33%;left:42%;bottom:32%}
+.roomFrame.far .rearDog{width:9%;height:12.5%;left:48%;bottom:36%}
+.turning .rearDog{visibility:hidden}
+#app.turning #world{filter:none}
+#app.turning:not(.warm) .roomFrame{filter:saturate(.5) brightness(.71)}
+.roomFrame .curledDog{width:40%;height:29%;bottom:12.5%;left:30%}
+#app[data-animate=yes] .curledDog,#app[data-animate=yes] .rearDog{animation:settleBreath 4.2s ease-in-out infinite;transform-origin:45% 96%}
+@keyframes settleBreath{0%,100%{scale:1}40%{scale:1.009 1.018}}
+#app[data-animate=yes][data-scene=outside][data-line="5"] .rearDog{animation:listenBack 1.3s both;transform-origin:43% 91%}
+@keyframes listenBack{29%{rotate:-2deg;scale:1.01 1.025}70%{rotate:1deg}}
+.roomFrame .pillow,.roomFrame .rug{width:56%;height:18.9%;left:22%;bottom:9%}
+.pillowLeft{clip-path:inset(0 50% 0 0)}
+.pillowRight{clip-path:inset(0 0 0 49.94%)}
+.separated .pillowRight{translate:calc((1 - var(--move,0))*26%) 0}
+.rolling .rug{transform-origin:50% 0;transform:scaleY(calc(1 - .23 * var(--move,0)))}
+.roomFrame .looseHair{width:6%;height:3%;border-top:1px solid #07090e;border-radius:50%;rotate:42deg;bottom:18%;left:48%}
+.roomFrame .openingView{left:49.1%;top:15.5%;bottom:28.2%;width:19%;background-size:auto 100%;background-position:50%;box-shadow:inset 2px 0 0 #1d0a06,inset -5px 0 #35211b}
+.roomFrame.crack .openingView{width:6%}
+.roomFrame .porchGap{left:49%;top:19.8%;width:15%;height:45.5%;background:linear-gradient(95deg,#100905 68%,#30190a);box-shadow:inset 4px 0 #3c2315}
+.roomFrame .vacancy{inset:0;clip-path:polygon(83% 40%,100% 40%,100% 82%,77% 82%,77% 50%,82% 49%);filter:none}
+.roomFrame .potBody{left:79%;width:15.6%;height:24%;bottom:21.4%}
+.roomFrame.tipping .potBody{transform-origin:14% 96%;rotate:-22deg}
+.roomFrame.fallen .potBody{left:60%;bottom:16%;width:28%;height:21%}
+.roomFrame .hooked{left:44.3%;width:10%;height:36%;top:36.3%;rotate:7deg;transform-origin:54% 8%}
+.roomFrame .redString{width:3.3%;height:7.8%;left:83.7%;bottom:38.8%;transform-origin:50% 6%;rotate:10deg}
+#app[data-animate=yes] .redString{animation:swayTag 1.9s ease-in-out infinite alternate}
+@keyframes swayTag{to{rotate:-8deg}}
+.roomFrame .glassShadow{left:25%;width:50.6%;top:16%;height:24.6%;overflow:hidden;mix-blend-mode:multiply;opacity:.89;filter:none;
+mask:linear-gradient(90deg,black 46.5%,transparent 47.5% 52%,black 53%)}
+.earShadow,.visitorShadow{position:absolute;inset:34% 9% -180%;background:center top/100% auto no-repeat;filter:brightness(.09) blur(3px)}
+.visitorShadow{inset:8% -10% -18%;background:radial-gradient(ellipse 12% 50% at 62% 97%,#061215 90%,transparent),radial-gradient(ellipse 13% 48% at 38% 97%,#081620 92%,transparent);filter:blur(3px)}
+.visitorShadow:before{content:"";display:block;position:absolute;inset:0 0 42%;background:repeating-conic-gradient(from -28deg at 50% 0,#071016 0 2deg,#111820cc 3deg 38deg);border-radius:55% 55% 12% 12%/99% 99% 12% 12%}
+.roomFrame .coat{top:27%;right:24%;height:19%;width:7.7%;rotate:4deg;mask-image:linear-gradient(transparent,#000 39%);filter:brightness(.92) drop-shadow(2px 3px 2px #13070187)}
+.opening .coat,.crack .coat{right:43%;top:39%}
+.roomFrame .throng{inset:8% -3% -10%;background:radial-gradient(ellipse 19% 38% at 19% 55%,#0b0d13 86%,transparent 97%),radial-gradient(ellipse 38% 55% at 24% 107%,#080911 85%,transparent),radial-gradient(ellipse 27% 79% at 98% 83%,#13141d 92%,transparent);filter:blur(6px)}
+.roomFrame .sash{left:85.2%;top:15%;height:23%;width:11.6%;background:linear-gradient(120deg,#87b6c12c,#a8c0cd6b);clip-path:polygon(0 22%,100% 0,100% 100%,0 97%)}
+.roomFrame .dishware{left:38.8%;bottom:9%;width:22.4%;height:14%}
+.tea .dishware:after,.clear .dishware:after,.basin.ripple:before{content:"";position:absolute;inset:24% 12% 28%;border-radius:50%;background:radial-gradient(ellipse at 78% 26%,#fff9,transparent 14%),linear-gradient(#a9bfcd90,#dce5e9a1);box-shadow:inset 1px 1px 3px #4737348c,0 -1px #fff8}
+.tea .dishware:after{background:radial-gradient(ellipse at 64% 30%,#febc6899,transparent 21%),linear-gradient(#834316,#ba7228)}
+.roomFrame .barrierStick{left:45%;width:11%;height:41%;bottom:-11%;rotate:-86deg}
+.roomFrame .slipperPair{width:17%;height:11%;bottom:6%;left:41.5%}
+.roomFrame .blackPair{width:14.7%;height:18%;bottom:15%;left:52.5%}
+.roomFrame .lacePair{width:16.6%;height:13.7%;bottom:15%;left:34%}
+.roomFrame .redPair{width:12%;height:10.3%;bottom:9%;left:46%}
+.roomFrame.skew .lacePair{translate:6% -12%;rotate:17deg}
+.marked .slipperPair:after{content:"";position:absolute;inset:21% 12% 51% 67%;border-radius:42% 72% 67% 34%;background:#341503d9;box-shadow:0 1px 4px #4b1b0f}
+.roomFrame .smartphone,.roomFrame .closedComputer{width:17%;height:6%;bottom:3.5%;left:19%;rotate:8deg;transform:skewX(-23deg);background:linear-gradient(149deg,#14151b,#282933 52%,#14151b);border-radius:9%;box-shadow:0 2px #575456,0 4px #07090f}
+.roomFrame .closedComputer{width:44%;left:28%;height:12%;bottom:3%;background:linear-gradient(#89888b,#363538)}
+[data-room=house-kitchen] .smartphone{left:47%;bottom:12%}
+.roomFrame .canopyTop{width:12%;height:5%;bottom:41%;left:42%;background:radial-gradient(ellipse at 51% 17%,#d1140c,#620602);border-radius:50% 50% 12% 12%/98% 98% 14% 14%}
+.roomFrame .guest1,.roomFrame .guest2{width:8%;height:4%;left:49%;bottom:46%;background:linear-gradient(120deg,#c2bdb8,#60728a)}
+.roomFrame .guest2{left:38%;bottom:47%}
+.roomFrame .highTide{inset:41% 0 0;background:url(../art/current.webp) center/cover;mask:linear-gradient(transparent,black 38%);opacity:.9}
+.roomFrame .doppel{left:19%;width:16%;top:17%;height:70%;background:url(../art/d-double.webp) 70% 35%/570% auto;mask:radial-gradient(ellipse,#000 19%,transparent 66%);opacity:.9}
+.plate .held{inset:9% 32% 10%;background-position:center;background-size:contain;filter:drop-shadow(0 7px 6px #100604ab)}
+.plate .portable{inset:38% 54% -2% 16%}
+.plate .talisman{inset:4% 28% 6%;background-size:100% 100%}
+#app[data-held] .roomFrame{filter:brightness(.59) blur(2.5px)}
+#app[data-held=receiver] .callerId{left:39%;top:28%;rotate:-9deg;font-size:clamp(10px,3.2vw,14px);padding:1%}
+#app[data-held=talisman] .tagLabel{top:26%;width:39%;height:62%;font-size:clamp(12px,3.65vw,20px);left:30.5%}
+#app[data-room] .tagFall{background:url(../art/house-tag.webp) center/contain no-repeat}
+#app[data-room] .earLight{left:43%;top:34%}
+#app[data-room] .flashSpot{left:61%;top:68%}
+#app[data-room] .tear{left:57%;top:46%}
+#app[data-room] #hand:is(.cushion,.mat,.cord,.shoe,.unhook,.hook,.handset,.bowl,.window,.sleeve,.rotatePot,.slit){display:none}
+#app[data-room] #hand.basinMove,#app[data-room] #props .basin{width:42%;height:28%;top:73%;background:url(../art/house-basin.webp) center/100% 100%;border:0;box-shadow:none;border-radius:0;clip-path:none;filter:drop-shadow(0 4px 6px #030306ab)}
+#app[data-room] #hand.basinMove{top:56%}
+#app[data-room] .basin.ripple:after{opacity:.45}
+#app[data-room] #hand.tea{background:none}
+#app[data-room] #hand.tea .teaStream{top:0;height:54%}
+#app[data-room] .basin:after{top:42%}
+#app[data-room] .plate.breathe{animation:none}
+.lifting :is(.vacancy,.potBody,.lifted){opacity:0}
+.roomFrame .lifted{width:11%;height:37%;left:81%;bottom:21%;transform-origin:center bottom}
+.roomFrame .pailRim{width:21%;height:25%;left:9%;top:60%;border-radius:50%;background:url(../art/house-downhill.webp) 11.4% 80%/476% 400%;opacity:0}
+
+.roomFrame .restingDog{width:54%;height:36%;left:22%;bottom:8%}
+.roomFrame.listeningDog .restingDog{width:35%;height:23.33%;left:26%;bottom:27.2%}
+#app[data-animate=yes] .restingDog{animation:settleBreath 5s ease-in-out infinite;transform-origin:77% 93%}
+.roomFrame .wetClaw{inset:62% 40% 12% 40%;mask:radial-gradient(ellipse at 52% 59%,black 10%,transparent 71%)}
+.roomFrame .ringDetail{width:23%;height:23%;left:68%;top:63%;filter:brightness(.8) saturate(.9);mask:radial-gradient(ellipse 42% 45% at 56% 66%,black 52%,transparent 97%)}
+.roomFrame .ghostBoot{width:9%;height:11%;left:47%;bottom:29%;clip-path:inset(0 48% 0 0);rotate:132deg}
+.roomFrame.distantBoot .ghostBoot{width:5%;height:6.2%;left:48%;bottom:37%;rotate:0deg}
+.roomFrame.lone .blackPair{clip-path:inset(0 48% 0 0);left:45%}
+.roomFrame .waterPrint{left:36%;bottom:13%;width:10%;height:12%;border-radius:48%;box-shadow:inset 0 -1px #e0f9ff88;background:radial-gradient(at 65% 84%,#bbecff77,transparent 10%),url(../art/house-downhill.webp) center/cover;filter:brightness(.85);mask-image:radial-gradient(ellipse,black 51%,transparent 74%)}
+.marked .slipperPair:after{inset:12% 9% 47% 61%;background:#3b1605e3;clip-path:polygon(42% 98%,46% 64%,20% 50%,9% 25%,30% 40%,47% 43%,42% 20%,51% 4%,54% 34%,62% 47%,81% 27%,83% 12%,92% 39%,68% 56%,60% 91%);mix-blend-mode:multiply}
+#app[data-scene=pour][data-line="5"] .dishware:after,.tea .dishware:after{content:"";position:absolute;inset:24% 12% 28%;border-radius:50%;background:linear-gradient(72deg,transparent 28%,#ffe2a55e 32%,transparent 39%,#ffffda5e 47%,transparent 49%),radial-gradient(ellipse at 44% 29%,#ffeac759,transparent 27%),repeating-radial-gradient(ellipse at 51% 41%,transparent,#fff3 2%,transparent 4%,transparent 21%),linear-gradient(160deg,#5c290be0,#b56825df 58%,#4d1a08eb);box-shadow:inset 1px 1px 4px #482611,0 1px #fff4;mix-blend-mode:multiply}
+#app[data-scene=pour][data-line="5"] .dishware:after{scale:calc(.63 + .37 * var(--move,0));opacity:var(--move,0)}
+#app[data-room] #hand.tea .teaStream{position:absolute;top:-3%;left:49%;height:61%;width:2.4%;border-radius:32%;background:linear-gradient(90deg,#713a11cc,#ffc879b8,#fff4c699,#5a2b0cdd);rotate:6deg;transform-origin:bottom}
+#app[data-room] #hand.tea{clip-path:none!important}
+#app[data-room] #hand:is(.boot,.drop){display:none}
+#app[data-room] .roomFrame{background-color:#100d0c}
+#app[data-room] #world .plate[data-room]{animation:roomFocus .28s both}
+@keyframes roomFocus{from{opacity:.78}to{opacity:1}}
+#app[data-room].still #world .plate[data-room]{animation:none}
+#app[data-room] .plate[data-room] .hallInset{mask:linear-gradient(to bottom,transparent,#000 4% 97%,transparent)}
+#app[data-animate=yes] .roomFrame .looseHair{animation:swayTag 3.1s infinite alternate}
+

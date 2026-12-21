@@ -1,0 +1,27 @@
+#app .face{position:absolute;pointer-events:none;isolation:isolate}
+.face canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mood{mask-image:radial-gradient(ellipse 35% 40% at var(--cx) var(--fy),black 64%,transparent 98%)}
+.face[data-asset=night] .mood{mask-image:radial-gradient(ellipse 37% 40% at 44% 54%,black 63%,transparent 98%)}
+/* Feather only the two lid margins, so brows, nose and cheek light stay put. */
+.face .lid{
+ --left-eye:39.6% 44.8%;--right-eye:64.7% 44.2%;
+ --eyes:radial-gradient(ellipse 10.4% 6.6% at var(--left-eye),#000 65%,transparent 100%),
+        radial-gradient(ellipse 10.4% 6.6% at var(--right-eye),#000 65%,transparent 100%);
+ -webkit-mask-image:var(--eyes);mask-image:var(--eyes);
+}
+.face[data-asset=inside] .lid{--left-eye:36% 40.8%;--right-eye:60.4% 39.1%}
+.face[data-asset=night] .lid{--left-eye:28.4% 45.7%;--right-eye:54.4% 42.8%}
+.face .lip{mask-image:radial-gradient(ellipse 18% 13% at var(--cx) var(--my),black 58%,transparent 100%)}
+.face[data-asset=night] .lip{mask-image:radial-gradient(ellipse 20% 15% at 46% 69%,black 58%,transparent 100%)}
+.face .mood{z-index:0}
+.face .gaze{position:absolute;inset:0;z-index:1;pointer-events:none}
+.face .lid,.face .lip{z-index:2}
+.socket{position:absolute;overflow:hidden;background:linear-gradient(180deg,#100e0f,#64524b 58%,#988077);
+ clip-path:ellipse(49% 50% at 50% 50%);border-radius:50%}
+.socket i{display:block;position:absolute;left:50%;top:50%;margin-left:0;translate:-50% -50%;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 46%,#090707 0 32%,#211614 35%,#4c2e20 55%,#1e1513 65%,#0a090aea 71%);}
+.socket:after{content:"";position:absolute;inset:0;background:linear-gradient(#0e080bea,transparent 62%,#3b1f2226),radial-gradient(ellipse 5% 14% at 55% 34%,#fff4dcde,transparent)}
+.face[data-asset=night] .socket{background:linear-gradient(#12141d,#615765 60%,#927e78)}
+.face[data-asset=night] .socket:after{background:linear-gradient(#060b1db3,transparent 68%),radial-gradient(ellipse 6% 17% at 50% 34%,#eefcff,transparent)}
+.dog-parts>canvas{pointer-events:none;backface-visibility:hidden}
+.dog-parts>[hidden]{display:none!important}

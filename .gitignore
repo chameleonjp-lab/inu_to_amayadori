@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+dist/verify22.html
+dist/verify22.js
+dist/sample22.html
+dist/screen-check22.js
+test-results/

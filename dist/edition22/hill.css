@@ -1,0 +1,97 @@
+
+#app[data-scene=hot] .stampDate{z-index:4}
+
+
+@keyframes hi-rattle{from{translate:-5% 0}to{translate:6% 1%}}
+
+@keyframes hi-retreat{0%,70%{opacity:.74}100%{opacity:0;translate:104% 67%}}
+
+@keyframes hi-put-away{0%,53%{opacity:1}100%{opacity:0;translate:0 -67%}}
+.hi-redirect{top:0;width:1.5%;height:114%;left:46%;opacity:.77;transform-origin:50% 0;rotate:-23deg;animation:hi-wind 2s ease-out both;background:linear-gradient(90deg,#cadaef28,#e9ebf2da,#b1cde343);box-shadow:2px 1px 0 #e5ebfa50}
+@keyframes hi-wind{from{rotate:3deg}to{rotate:-23deg}}
+#app[data-scene=porch][data-line="10"] .visitorShadow{animation:hi-swirl 1.32s both}
+@keyframes hi-swirl{from{translate:-23% 4%;rotate:-6deg}55%{translate:28% 0;rotate:9deg}}
+#app[data-scene=caller][data-line="5"] .visitorShadow{animation:hi-lift 1s both}
+@keyframes hi-lift{to{translate:0 -24%}}
+#app[data-scene=caller]:is([data-line="7"],[data-line="11"],[data-line="12"]) .coat,#app[data-scene=shut]:is([data-line="1"],[data-line="2"],[data-line="4"]) .coat{translate:0 34%}
+#app[data-scene=caller][data-line="7"] .coat{animation:hi-slip 2.2s both}
+@keyframes hi-slip{from{translate:0 12%}to{translate:0 34%}}
+#app[data-scene=shut][data-line="5"] .visitorShadow{animation:hi-pass .88s ease-in both}
+@keyframes hi-pass{to{translate:98% 0;opacity:0}}
+#app[data-scene=welcome][data-line="2"] .lacePair{animation:hi-kick .86s ease-out both}
+@keyframes hi-kick{to{translate:-169% 0;opacity:0}}
+#app[data-scene=welcome][data-line="8"] .coat{animation:hi-fall .8s both}
+@keyframes hi-fall{to{translate:0 120%;opacity:0}}
+.hi-drop{top:52%;left:50%;width:5%;height:4.4%;background:var(--bubble);animation:hi-bubble .74s ease-out both}
+.hi-drop.trembling{animation:hi-rattle .16s infinite alternate}
+.hi-drop.burst{animation:hi-burst 1.55s both}
+.hi-drop.pressed{animation:hi-burst .66s forwards}
+.hi-drop.fall{left:47%;background:var(--drop);animation:hi-drip 2s both}
+.hi-drop.speaker{left:54%;top:77%;width:3%;height:2.8%}
+@keyframes hi-bubble{from{scale:.02}}
+@keyframes hi-burst{0%{scale:1}18%{scale:1.47 .33;opacity:.85}27%,69%{scale:.01;opacity:0}100%{scale:1;opacity:1}}
+@keyframes hi-drip{from{translate:0 -620%}to{translate:0 168%;opacity:0}}
+@keyframes hi-spill{from{scale:.1 1}}
+@keyframes hi-scoot{to{translate:0 -25%}}
+.hi-fibre{background:var(--thread);left:52.3%;top:53.6%;width:4.1%;height:1.9%;rotate:25deg;filter:brightness(1.24);animation:hi-fibre 2.6s ease both}
+@keyframes hi-fibre{0%,50%{opacity:1}to{translate:170% 30%;opacity:0}}
+#app[data-scene=letters][data-line="7"] .traceChar{top:63%;color:#20170f;background:#decba4dd;font-size:clamp(26px,7vw,41px);text-shadow:none}
+.hi-water{left:34%;top:16%;color:#c6efff;font:600 clamp(32px,12vw,72px) var(--novel);text-shadow:0 3px 4px #2b1c0b;opacity:0}
+
+#app[data-scene=hot][data-line="7"] #props{transition:none}
+#app[data-scene=god][data-line="85"] .visitor{left:8%}
+#app[data-scene=god][data-line="85"] .face{filter:brightness(.87)}
+#app[data-scene=god][data-line="84"] .hi-clock{left:71%;top:21%;font-size:clamp(21px,5vw,37px)}
+/* Inverted enamel bowl and a loose strand on its flat, dry bottom. */
+
+@keyframes hi-strand{to{transform:rotate(1turn)}}
+
+#app[data-scene=resident][data-line="7"] .visitor{animation:hi-startle .46s both}
+@keyframes hi-startle{45%{scale:.91;translate:0 4%}}
+#app[data-scene=resident][data-line="10"] .lacePair{animation:hi-slide 1.38s both}
+#app[data-scene=resident][data-line="13"] .lacePair{animation:hi-slide 1.53s reverse both}
+@keyframes hi-slide{from{translate:0 0}to{translate:22% -32%}}
+/* The dog stays on the tiled side while the narrator pulls the newsletter out. */
+#app[data-scene=stay][data-held=portable] .roomFrame{filter:brightness(.85)}
+#app[data-scene=stay][data-line="14"] .portable{inset:22% 52% 8% 10%}
+#app[data-scene=shut][data-line="10"] .wetClaw{animation:hi-plant .7s ease both}
+@keyframes hi-plant{from{translate:24% -25%;opacity:.4}}
+#app[data-scene=god][data-line="23"] .hi-drop.pressed{animation:hi-flat .65s ease both;opacity:0}
+@keyframes hi-flat{0%{opacity:1;scale:1}65%{opacity:1;scale:1.56 .21}100%{opacity:0;scale:1.76 .03}}
+#app[data-scene=dig][data-line="21"] #props{isolation:isolate}
+
+/* Reduced motion disables the animated rain canvas. A stationary veil remains
+   over the neighbour's roof, but not over the dry pail or the sliding bowl. */
+.hi-far-rain{display:none}
+#app.still .hi-far-rain{display:block;inset:8% 0 3% 0;background:repeating-linear-gradient(96deg,transparent 0 8px,#b6d7ef44 8.5px,transparent 9px 17px),repeating-linear-gradient(95deg,transparent 0 12px,#dbe6eb30 13px,transparent 14px 23px);mask:linear-gradient(to right,transparent 53%,black 60%,black 90%,transparent)}
+#app.still .hi-far-rain.basin-gap{left:var(--picture-x);width:var(--picture-w);mask:linear-gradient(to right,transparent 27%,black 33%,black 93%,transparent),linear-gradient(to right,black calc(var(--shelter) - 21%),transparent calc(var(--shelter) - 16%),transparent calc(var(--shelter) + 16%),black calc(var(--shelter) + 21%));mask-composite:intersect}
+
+/* basinX is recorded in stage space. Letterboxing and rotation cannot move the shelter. */
+.basinArt{
+ left:calc(var(--picture-x) + var(--picture-w) * var(--basin-x,.32));
+ top:calc(var(--picture-y) + var(--picture-h) * var(--basin-y,.74));
+ width:min(25%,var(--picture-w) * .29);aspect-ratio:1839/855;translate:-50% -35%;
+ isolation:isolate;
+ background:url(../art/p3-basin.webp) center/contain no-repeat;
+ filter:brightness(.87) saturate(.84) drop-shadow(0 1px 1px #050309f5) drop-shadow(1px 3px 3px #040509ae)
+}
+#app[data-scene=god]:is([data-line="52"],[data-line="53"]) .basinArt{--basin-y:.805}
+
+#app[data-scene=hot][data-line="3"] .stampDate{z-index:4;color:#f0f1eb;font:500 15px/1.5 var(--novel);background:#080c10db;top:86%}
+#app[data-scene=dig][data-line="21"] .sceneCaption{top:82%;text-shadow:0 2px 3px #05070a,0 0 9px #000}
+
+/* Use the visible part of the projection for captions on cropped photographs.
+   Leave room for the audio description below and the tools above. */
+#app:not(.warm) #props .stampDate{
+ top:min(84%,calc(var(--picture-y) + .71 * var(--picture-h)));
+ left:calc(var(--picture-x) + .5 * var(--picture-w));
+}
+#app:not(.warm)[data-scene=dig][data-line="21"] #props .sceneCaption{
+ top:calc(var(--picture-y) + .64 * var(--picture-h));
+ left:calc(var(--picture-x) + .5 * var(--picture-w));
+ max-width:calc(var(--picture-w) - 44px);
+ font-size:clamp(16px,4.3vw,21px);
+}
+#app:not(.warm)[data-scene=god][data-line="84"] #props .hi-clock{
+ top:max(21%,calc(var(--picture-y) + var(--t) + 84px))
+}

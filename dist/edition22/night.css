@@ -1,0 +1,56 @@
+#app[data-scene=morning][data-room=rEmpty] .plate{filter:grayscale(.62) sepia(.19) hue-rotate(161deg) brightness(.72)}
+
+#app[data-scene=photo][data-line="5"] .shutterBlink{background:#e4eaf9;z-index:3}
+
+/* Two distinct choices. The folded mat stays flat at the back and rolls
+   only at the end, while the dog alternates its weight on the cushions. */
+
+#app[data-scene=floor][data-line="4"] .rolling .rug{transform:none;clip-path:inset(0 0 0 0);scale:1 .77}
+.ngCloseDoor{top:6%;left:21%;width:58%;height:62%;background:url(../art/pane.webp) center/cover;border:4px solid #3a271d;transform-origin:left;clip-path:inset(0 100% 0 0);animation:ngSlide 1.75s both}
+.ngCloseDoor{top:0;left:0;width:100%;height:100%;clip-path:none;animation:ngClose .45s both}
+@keyframes ngClose{from{clip-path:inset(0 99% 0 0)}}
+
+#app[data-scene=morning][data-line="4"] .roomFrame.cushions .looseHair{height:3.6%;width:9%;rotate:86deg;left:45.6%;bottom:23%;filter:drop-shadow(0 0 .6px #c6b49b)}
+#app[data-scene=morning][data-line="4"] .roomFrame.mat .looseHair{left:68%;width:6%;bottom:19%;rotate:-42deg;filter:drop-shadow(0 0 .5px #bbaba0)}
+/* No second sleeper is visible before the player answers. */
+.ngFold{inset:0;background:url(../art/d-thread.webp) center/cover;clip-path:inset(100% 0 0)}
+/* Phone photos are square. Keep both the jar and the lifted hand inside
+   the preview. The dark bands are part of the camera controls. */
+
+.ngBlueCloth{left:23%;width:55%;height:57%;top:17%;background:url(../art/cloth.webp) center/contain no-repeat;transform:rotate(-12deg) scaleX(.82);filter:sepia(1) hue-rotate(174deg) brightness(.55) saturate(3) drop-shadow(0 7px 6px #120f0b)}
+
+@keyframes ngDrawDate{from{clip-path:inset(0 95% 100% 0)}to{clip-path:inset(0)}}
+
+
+@keyframes ngCrack{from{translate:0;rotate:0deg}}
+
+
+@keyframes ngBubble{50%{scale:1.52}}
+
+@keyframes ngSpray{0%{opacity:.8}65%{opacity:.82;translate:-1050% 820%;scale:2.7}100%{opacity:0;translate:-1800% 1740%;scale:3}}
+
+#app[data-scene=story][data-line="2"] .listening{display:none}
+#app[data-scene=story][data-line="6"] .listening{left:77%;top:33%}
+#app[data-scene=listen][data-line="3"] :is(.plate,#props){transform:none!important}
+#app[data-scene=listen] .listening{top:62%;left:63%}
+.ngShade{inset:0;background:linear-gradient(95deg,transparent 35%,#060e19a1 45%,transparent 51%);opacity:.88;animation:ngSun 3.7s both}
+@keyframes ngSun{from{translate:-47%}to{translate:41%}}
+
+@keyframes ngEyeDown{from{translate:0}}
+
+@keyframes ngRattle{50%{translate:0 4%}}
+.ngSash{inset:0;background:url(../art/r32-glass.webp) center/100% 100%;animation:shutGlass .95s both}
+@keyframes shutGlass{from{clip-path:inset(0 80% 0 0)}to{clip-path:inset(0)}}
+#app[data-scene=closeWindow][data-line="7"] .ngSash{clip-path:inset(0 6% 0 0);animation:ngReopen .85s both}
+@keyframes ngReopen{from{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){
+}
+.plate[data-art=r32-palm]{scale:-1 1}
+.ngHair{width:13%;height:12%;left:46%;top:46%;background:var(--hair);rotate:-17deg;animation:ngFly 1.4s both}
+@keyframes ngFly{0%,46%{translate:0;rotate:-17deg}100%{translate:-490% -250%;rotate:330deg;opacity:0}}
+
+
+.lensStill{inset:0;background:#020306 center/cover no-repeat}
+#app[data-scene=camera]:is([data-line="10"],[data-line="11"],[data-line="12"],[data-line="13"],[data-line="14"],[data-line="15"],[data-line="16"],[data-line="17"],[data-line="18"]) .lensStill{background-position:65% 50%}
+#app[data-scene=photo][data-line="6"]:not(.still) #lighting{animation:contactDark .2s ease-out}
+@keyframes contactDark{40%{background:#010206bc}}
