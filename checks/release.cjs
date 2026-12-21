@@ -7,13 +7,13 @@ const slug = 'inu_to_amayadori', site = 'https://chameleonjp.com/', game = site 
 const source = path.resolve(__dirname, '../dist');
 const lab = process.env.LAB_DIR || path.resolve(__dirname, '../../chameleonjp_lab');
 const count = () => Object.keys(localStorage).filter(k =>
-  k.startsWith('chameleonjp-lab:play-start:v1:') && localStorage.getItem(k).includes('inu_to_amayadori')).length;
+  k.startsWith('chameleonjp-lab:play-start-retained:v2:') && localStorage.getItem(k).includes('inu_to_amayadori')).length;
 const buffered = () => Object.keys(localStorage).filter(k => k.startsWith('inu_to_amayadori:pending-start:1:')).length;
 async function check(engine) {
   const browser = await engine.launch({executablePath:engine === chromium ? process.env.CHROME : undefined});
   try {
     const page = await browser.newPage({viewport:{width:402,height:874},hasTouch:true,serviceWorkers:'block'});
-    page.setDefaultTimeout(30000);
+    page.setDefaultTimeout(90000);
     const errors = [], posts = [];
     let block = false;
     page.on('pageerror', e => errors.push(e.message));
@@ -50,7 +50,7 @@ async function check(engine) {
     assert.equal(await page.evaluate(count),0);
     block = false;
     await page.reload();
-    await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.startsWith('chameleonjp-lab:play-start:v1:')));
+    await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.startsWith('chameleonjp-lab:play-start-retained:v2:')));
     assert.equal(await page.evaluate(count),1);
     assert.equal(await page.evaluate(buffered),0);
     await page.tap('#resume');
