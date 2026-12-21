@@ -19,6 +19,7 @@ async function check(engine) {
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/*', route => {
       const req = route.request(), u = new URL(req.url());
+      if (u.protocol === 'blob:' || u.protocol === 'data:') return route.continue();
       if (u.pathname.startsWith('/rest/v1/rpc/lab_record_play_start')) {
         const payload = req.postDataJSON();
         posts.push({rpc:u.pathname.split('/').pop(),payload});
