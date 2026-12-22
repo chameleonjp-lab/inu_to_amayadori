@@ -186,6 +186,7 @@ function fitLines(){
  // Read the current command on recovery, in case the user moved meanwhile.
  const action=answers&&!sheet.open&&(choosing||returning)&&ctl.dataset.page===key&&
    !(returning&&pendingChoice.dialogOpener===document.activeElement)&&
+   !(sameChoiceDialog()&&choiceDialog.opener===document.activeElement)&&
    document.activeElement?.matches?.('#log,#back,#settings,#sound')?document.activeElement:null;
  const priorFocus=sheet.open?returnTo:dialogReturn();
  // Removing a focused option during a zero-size interval also detaches
@@ -226,8 +227,8 @@ function fitLines(){
  const visible=bookmark(state);
  if(!choosing&&m&&!m.backwards&&anchor>visible.offset)visible.anchor=anchor;
  if(choosing&&oldFocus>=0&&ctl.children[oldFocus]){
-  if(sheet.open)returnTo=ctl.children[oldFocus];
-  else if(oldFocus>0)ctl.children[oldFocus].focus({preventScroll:true});
+  if(sheet.open||sameChoiceDialog())returnTo=ctl.children[oldFocus];
+  if(!sheet.open&&oldFocus>0)ctl.children[oldFocus].focus({preventScroll:true});
   if(action?.isConnected&&!action.disabled)action.focus({preventScroll:true});
  }
 }

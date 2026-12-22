@@ -335,9 +335,19 @@ function ending(number){
  if(state.side)bind('mainBack',restoreMain);else bind('branch',branches);
  bind('title',home);bind('endbook',book);last.scrollTop=0
 }
+// The native close notification may follow the frame that rebuilt the choices.
+// Compare the opener only within the same visit, never across pages or saves.
+let choiceDialog=null;
+function sameChoiceDialog(){
+ return !!choiceDialog&&choiceDialog.owner===state&&choiceDialog.page===keyOf();
+}
 function modal(title,html){
  finishSceneMotion();quiet();
- if(!sheet.open)returnTo=dialogReturn();
+ if(!sheet.open){
+  returnTo=dialogReturn();
+  choiceDialog=state&&app.dataset.mode==='play'&&(choosing||pendingChoice)?
+   {owner:state,page:keyOf(),opener:document.activeElement}:null;
+ }
  sheet.innerHTML='<div class="sheetTitle"><h2 id="sheetTitle">'+title+'</h2>'+btn('closeModal',ico('close'),'close')+'</div><div class="body">'+html+'</div>';
  $('closeModal').setAttribute('aria-label','閉じる');bind('closeModal',()=>sheet.close());
  if(!sheet.open)sheet.showModal();quietBlink();sheet.scrollTop=0;sheet.querySelector('.body').scrollTop=0;

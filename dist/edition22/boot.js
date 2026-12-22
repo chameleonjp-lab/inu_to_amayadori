@@ -7,15 +7,24 @@ bind('guide',guide);bind('book',book);bind('log',log);bind('shareHome',()=>postc
 sheet.addEventListener('click',e=>{if(e.target===sheet){const b=sheet.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)sheet.close()}});
 sheet.addEventListener('close',()=>{
  if(sheet.open)return;
+ const origin=sameChoiceDialog()?choiceDialog:null;
+ choiceDialog=null;
+ // A Tab move after closing is intentional, even before this notification.
+ const moved=origin&&document.activeElement!==origin.opener&&
+  document.activeElement?.matches?.('#log,#back,#settings,#sound');
  if(deferredSaveCheck){deferredSaveCheck=false;save();if(sheet.open)return}
  postcards.clean();quiet();guard();syncBreath();stageSize();if(context)setAudio();
  // A native dialog can restore its opener while the answers are absent.
  // Let the answer take focus once it is drawn, unless the user moves again.
  if(layoutPending&&pendingChoice?.owner===state&&pendingChoice.page===keyOf())
-  pendingChoice.dialogOpener=document.activeElement;
+  pendingChoice.dialogOpener=origin?.opener??document.activeElement;
+ if(moved)return;
  if(choosing&&app.dataset.mode==='play'){
   const ctl=$('controls');
-  if(!ctl.contains(document.activeElement))(ctl.contains(returnTo)?returnTo:ctl.firstElementChild)?.focus({preventScroll:true});
+  if(!ctl.contains(document.activeElement)){
+   const answer=ctl.contains(returnTo)?returnTo:ctl.querySelector('[tabindex="0"]')||ctl.firstElementChild;
+   answer?.focus({preventScroll:true});
+  }
  }else if(returnTo?.isConnected&&returnTo.getClientRects?.().length)returnTo.focus({preventScroll:true});
 });
 document.addEventListener('keydown',e=>{
