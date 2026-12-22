@@ -1,0 +1,24 @@
+/* These layers move with the painting. None participates in hit testing. */
+#props .insert,#props .exposure,#props .lids,#props .hushed,#props .pillowShadow{
+ inset:0;pointer-events:none;background-position:center;background-size:cover
+}
+#props .exposure,#props .lids{background:#03060a;opacity:0;z-index:5}
+#props .hushed{background:radial-gradient(ellipse at 50% 51%,transparent 9%,#030713d9 78%);opacity:.75}
+#props .pillowShadow{opacity:1;background:radial-gradient(ellipse at 46% 54%,transparent 8%,#05081391 56%,#020406cb)}
+#app[data-scene=echo][data-line="22"] .plate{scale:1.064}
+#app[data-scene=tag][data-line="13"] .talisman{transform:perspective(850px) rotateY(180deg)}
+#props .frontLabel,#props .priorDate,#props .typed{opacity:0}
+#props .teaFill{filter:saturate(.85);clip-path:ellipse(26% 10% at 50% 69%)}
+#props .teaGleam,#props .lastDrop{opacity:0;border-radius:50%;border-top:1px solid #ffe8ac;box-shadow:0 -1px 2px #ffbb461f}
+#props .teaGleam{left:41%;top:63%;width:18%;height:5%}
+#props .lastDrop{left:78%;top:80%;width:4%;height:1.4%}
+#props .pipeCut{filter:brightness(.88) saturate(.89)}
+#props .lastAutumn{filter:saturate(.95)}
+#app[data-scene=hot][data-line="3"] .stampDate{white-space:normal;text-align:center;width:max-content;max-width:94%}
+#app[data-scene=god]:is([data-line="55"],[data-line="56"],[data-line="57"],[data-line="58"]) .basinArt::after{
+ content:"";position:absolute;left:37%;top:20%;width:26%;height:20%;background:var(--hair);
+ transform-origin:50% 50%;animation:hi-strand 2.6s linear infinite
+}
+#app[data-scene=god][data-line="59"] .basinArt::after{
+ content:"";position:absolute;left:37%;top:22%;width:26%;height:14%;background:var(--hair);rotate:-17deg
+}

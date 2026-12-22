@@ -1,0 +1,98 @@
+#stage{touch-action:manipulation;isolation:isolate}
+#props,#props>*,#turnBox{position:absolute;pointer-events:none}
+#props{transition:transform .1s}
+#turnBox{z-index:3;pointer-events:none}
+#turnFilm{width:100%;height:100%;mask-image:linear-gradient(black 60%,transparent 97%)}
+/* Keep the warm lamp to the left in both directions. */
+.turning:not(.warm) :is(#turnBox,#world .plate){
+ transition:top .24s ease,left .24s ease,width .24s ease,height .24s ease
+}
+.turning #turnFilm{scale:-1 1;filter:saturate(.36) brightness(.94) drop-shadow(-1px 0 1px #bb814560)}
+.turning:not(.warm) #turnFilm{filter:saturate(.53) brightness(.92) drop-shadow(-1px 0 1px #ac825447)}
+:root{
+ --thread:url(../art/r32-thread.webp) center/100% 100% no-repeat;
+ --hair:url(../art/r32-hair.webp) center/100% 100% no-repeat;
+ --bubble:url(../art/r32-bubble.webp) center/100% 100% no-repeat;
+ --drop:url(../art/r32-drop.webp) center/100% 100% no-repeat
+}
+.turning #tools,.turning footer{visibility:hidden}
+.impact #world{animation:impact .15s ease-out both}
+@keyframes impact{12%{translate:-2px 1px;filter:brightness(1.08)}48%{translate:1px 0}72%{translate:-1px -1px}}
+.plate.highwater{filter:saturate(.64) brightness(.65)}
+.dish{inset:0;background:url(../art/d-sesame.webp) center /100% 100%;clip-path:circle(36.3% at 49.5% 45.5%);transform-origin:49.5% 45.5%}
+.capture{inset:5%;border:1px solid #fff9;color:white;text-shadow:1px 1px 6px #000;background:linear-gradient(#00111c75,transparent 14%,transparent 80%,#00111c69);display:flex;justify-content:space-between;padding:10px;font:600 14px var(--sans)}
+.capture b{align-self:flex-end}.stampDate,.tally{left:50%;top:60%;translate:-50% -50%;padding:12px 20px;color:#123a37;font:700 20px/1.5 var(--round);background:#fffff1fa;box-shadow:0 5px 18px #0005;border-radius:19px 19px 19px 4px;white-space:nowrap}
+
+.stampDate{top:84%;border-radius:2px;font:500 15px var(--sans);background:#10141ce0;color:white;padding:6px 11px}
+.earLight{width:1.7%;height:2.2%;background:var(--drop);animation:teardrop 5.4s ease-in infinite}
+@keyframes teardrop{0%{opacity:0;scale:.5}30%,55%{opacity:.95;scale:1;translate:0 0}90%,100%{opacity:0;translate:76% 255%}}
+.warm .knocking{top:61%;left:26%;width:55px;height:20px;border-radius:50%;border:2px solid #fffac6;animation:knock 1.28s both}
+@keyframes knock{from{scale:.01;opacity:1}to{scale:2.3;opacity:0}}
+
+@keyframes spread{from{scale:.05;opacity:.12}}
+.candidate{top:16%;left:61%;color:#fffde5;text-shadow:0 0 5px #ffdc8b;font:500 34px var(--novel);border-bottom:2px solid #fff8;rotate:9deg;padding:0 .25em}
+.tagLabel{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:.4em;text-align:center;top:26%;left:30%;width:40%;height:56%;color:#321b09;font:bold clamp(15px,4vw,22px)/1.6 var(--novel);text-shadow:0 1px #fff4}
+.tagLabel small{font-size:14px}.tagLabel b{font-size:18px}
+.fabric{left:12%;top:9%;width:73%;height:66%;background:url(../art/cloth.webp) center/contain no-repeat;filter:hue-rotate(169deg) brightness(.64)}
+
+.traceChar,.handwritten{top:39%;left:50%;translate:-50% -50%;font:700 clamp(43px,12vw,70px) var(--novel);color:#d1effd;text-shadow:0 3px 7px #000b;white-space:nowrap}
+.handed,.handwritten{top:56%;rotate:-5deg;color:#21170f;font-size:37px;letter-spacing:.15em;background:#e3ce9ad9;padding:.22em;text-shadow:none}
+
+.signName{position:absolute;top:21.9%;left:35%;width:31%;height:18%;color:#201e16;text-align:center;display:flex;align-items:center;justify-content:center;line-height:1.25;font-weight:800;font-size:clamp(13px,4.3vw,21px);text-shadow:0 1px #fff5}
+
+.callerId{top:29%;left:37%;rotate:-11deg;font:bold 13px var(--sans);color:#e6e9b6;background:#222b2c;padding:4px}
+
+.tally{font:600 28px var(--novel);background:#e7d6ae;color:#611509;border-radius:2px;rotate:-5deg}
+
+
+@keyframes shadow{from{scale:.37 1;opacity:0}to{scale:1.6 1;opacity:.9}}
+.fadePrint{inset:0;background:radial-gradient(transparent 12%,#010305 68%);animation:focusin 2s both}
+.shutterBlink{position:absolute;inset:0;background:#07080a;animation:blink .22s both}
+@keyframes blink{0%,100%{opacity:0}45%{opacity:.85}}
+
+#app[data-scene=echo] #status{opacity:.8}
+#app [data-mode=home] .dog-parts{z-index:0}
+#app .face{z-index:1}
+@media(min-aspect-ratio:1/1) and (max-height:600px){
+ #stage{position:relative;overflow:visible}
+ #status{max-width:55%}
+}
+
+.clock{left:50%;top:42%;translate:-50% -50%;padding:7px 18px;background:#08161ee0;border-top:1px solid #f2dbc2;border-bottom:1px solid #f2dbc2;white-space:nowrap;font:700 43px var(--novel)}
+.clock small{font-size:15px;margin-inline:2px}
+.flashSpot{left:69%;top:48%;width:6%;height:6%;border-radius:50%;background:#411c0c4a;animation:spread 1s both}
+
+[data-art=d-basin18] .plate{transition:transform .54s}
+#app[data-art=d-veranda] .plate{filter:brightness(1.19) saturate(1.22)}
+#app[data-art=d-stone] .plate{filter:brightness(1.10) saturate(1.14)}
+#app.turning[data-art=d-veranda] .plate{filter:brightness(.82)}
+#app[data-art=vertical] .plate{animation:revealFace .24s both}
+@keyframes revealFace{from{opacity:.7}to{opacity:1}}
+
+/* In-scene written information remains readable, with no painted device around it. */
+#props .sceneCaption{left:50%;top:68%;translate:-50% -50%;text-align:center;color:#ede9df;max-width:70%;width:max-content;letter-spacing:.08em;font:500 clamp(16px,4.5vw,22px)/1.75 var(--novel);text-shadow:0 2px 4px #000,0 1px 12px #02060c,0 0 24px #02060c}
+#props .sceneCaption small,#props .sceneCaption b{display:block;font:inherit}
+
+/* Pigment and shadow only after the reveal. The sunny opening is untouched. */
+#app:not(.warm) #props :is(.callerId,.stampDate,.clock){
+ color:#f4e6ce;font-family:var(--novel);font-weight:500;font-variant-numeric:tabular-nums;
+ letter-spacing:.055em;border:0;border-radius:0;box-shadow:none;
+ background:radial-gradient(ellipse at center,#141519ef 5%,#171818be 50%,transparent 74%);
+ text-shadow:0 1px 3px #080708,0 0 5px #050508,0 1px 12px #080708
+}
+#app:not(.warm) #props .clock{padding:.45em 1em}
+#app:not(.warm) #props .stampDate{padding:.65em 1.2em}
+#app:not(.warm) #props .callerId{padding:.45em .8em}
+#app:not(.warm) #props :is(.handwritten,.tally){
+ color:#322114;background:radial-gradient(ellipse closest-side,#e7d1a7ee 30%,#ddc297d1 65%,#dac09100 100%);
+ border:0;box-shadow:none;text-shadow:0 0 3px #f9e7c2,0 0 8px #e6c99c;
+ font-family:var(--novel);padding:.6em .98em
+}
+#app:not(.warm) #props .tally{color:#5d2017;font-variant-numeric:tabular-nums;letter-spacing:.025em}
+#app:not(.warm) #world .plate[data-room="house-downhill"] .roomFrame:is(.leaving,.far){
+ filter:saturate(.79) contrast(.92) brightness(.79) blur(.38px)
+}
+#app:not(.warm) #world .roomFrame:is(.leaving,.far) .rearDog{
+ filter:saturate(.52) brightness(.84) sepia(.09) drop-shadow(0 2px 2px #100d0bb8)
+}
+#app:not(.warm) #world .roomFrame.ears:not(.night){filter:saturate(.83) brightness(1.04) blur(.28px)}

@@ -1,0 +1,99 @@
+#resultStill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.66;pointer-events:none}
+#app.result13 #result{background:linear-gradient(#02040585,#020307bb 32%,#06090de0)}
+#app #result .ending{max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:18px}
+#app #result .ending p{line-height:1.68}
+#app .object13{position:absolute;left:50%;transform:translateX(-50%);width:min(92%,520px,66dvh);isolation:isolate;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;--p:0;--spin:0deg;letter-spacing:.025em;pointer-events:auto}
+.object-view{overflow:hidden;position:relative;flex:auto;min-height:0;max-height:min(51dvh,450px);width:100%;border:1px solid #d4c19c9c;border-radius:5px;box-shadow:0 15px 48px #01050892;background:#161915 var(--art13) center 42%/cover no-repeat;isolation:isolate;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;container-type:size}
+.object-view img{height:100%;width:100%;object-fit:cover}
+.object13 output,.actions13{flex:none;text-align:center;max-width:100%;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}
+.object13 output{font-size:clamp(14px,1.75vh,17px);line-height:1.35;font-weight:500;white-space:pre-line;background:#0a1418e8;color:#fff6dc;padding:4px 12px;border-radius:4px}
+.actions13{display:flex;gap:9px;justify-content:center}
+.actions13:empty{display:none}
+#app .actions13 button{min-height:44px;padding:4px 18px;letter-spacing:.04em;border-radius:22px;border:1px solid #cbaf7d;background:#14191def;color:#fff4dc;font-size:clamp(14px,2vh,18px);line-height:1.35;box-shadow:0 3px 14px #0005}
+#app .actions13 button:active{background:#643423}
+#app.daytime .actions13 button,#app.daytime .object13 output{color:#183655;background:#fffae8;border-color:#fff;box-shadow:0 2px 5px #1d4a584d;font-weight:650}
+#app.daytime .object-view{border:4px solid #fff5d8;border-radius:18px;box-shadow:0 7px 25px #10293761}
+#app .object13.short13{gap:2px}
+#app .object13.short13:not(.word) output{display:none}
+#app .object13.tiny13 .object-view{display:none}
+.object-view>*{pointer-events:none;transition:transform .45s,opacity .35s,clip-path .45s}
+.still .object-view *,.object-view.held13 *{transition:none!important;animation:none!important}
+.plate .object-view,.sent .object-view{width:min(100%,44dvh);aspect-ratio:1;flex:0 1 auto;background-size:cover;background-position:center 41%}
+.dish13{position:absolute;left:48%;top:41%;width:max(100cqw,100cqh);height:max(100cqw,100cqh);background:var(--art13) center/100% 100%;clip-path:ellipse(37.6% 34.5% at 48% 41%);transform-origin:48% 41%;transform:translate(-48%,-41%) rotate(var(--spin))}
+.plate .focus13{position:absolute;inset:6%;border:2px solid #fff8e5cc;mask:conic-gradient(black 0 9%,transparent 9% 16%,black 16% 34%,transparent 34% 41%,black 41% 59%,transparent 59% 66%,black 66% 84%,transparent 84% 91%,black 91%);}
+.done13.plate .object-view{filter:brightness(1.45)}
+.sent .object-view{transform:scale(.82);transition:transform .34s}
+.sent.used13 .object-view{transform:none}
+.seenPhoto{position:absolute;bottom:5%;right:5%;padding:5px 10px;background:#152225dd;color:white;font-size:15px}
+.label13{position:absolute;left:50%;top:50%;width:min(81%,285px);height:min(85%,212px);transform:translate(-50%,-50%) rotate(-5deg);background:repeating-linear-gradient(2deg,#8859371d,#f5c27221 4px),linear-gradient(14deg,#9b5b37,#efd19b,#c9915d);display:grid;place-items:center;border:4px double #936131;box-shadow:1px 6px 8px #0f0804cf;border-radius:20% 20% 6% 6%;color:#25170d;font-weight:bold;text-align:center;font-size:clamp(14px,8cqh,20px);line-height:1.6}
+.used13 .label13{transform:translate(-50%,-50%) rotate(5deg);animation:turnTag .38s}
+@keyframes turnTag{0%{scale:.1 1}100%{scale:1}}
+.breath13,.view13,.door13,.dent13{position:absolute;inset:-1%;background:var(--art13) center 42%/cover}
+.breath13{transform-origin:bottom;animation:qBreath 3.6s ease-in-out infinite}
+@keyframes qBreath{50%{transform:scale(1.008,1.042)}}
+.used13 .breath13{animation-play-state:paused}
+.height .object-view{background:#141514}
+.view13{inset:-16% -3%;background-position:center 34%;transform:translateY(calc(10% - var(--p)*20%))}
+.frame13{position:absolute;inset:0;border:9px solid #271c12;background:linear-gradient(transparent 27%,#17120d 27% 29%,#79513e 29.5%,transparent 30%)}
+.slip13,.notice13{position:absolute;top:45%;left:5%;border-radius:3px;background:repeating-linear-gradient(#e4d9c4,#f9eddb 23px,#d1c2ab 24px);color:#282222;box-shadow:0 9px 30px #060502b0;line-height:1.65;padding:10px 14px;transform:translate(calc(26% * var(--p)),calc(20% - 58% * var(--p))) rotate(calc(12deg - 15deg * var(--p)));font-weight:650;font-size:clamp(14px,4.5cqw,21px)}
+.slip13 b{color:#7e2d24}
+.notice13{left:6%;top:14%;transform:rotate(-6deg)}
+.stamp13{top:auto;bottom:9%;left:auto;right:6%;transform:translate(calc(-11% * var(--p)),calc(-26% * var(--p))) rotate(calc(11deg - 17deg * var(--p)));background:#f9f0db;color:#6e2b1e}
+.wave13{position:absolute;left:48%;top:48%;width:68px;aspect-ratio:1;border:2px solid #cce6ffba;border-radius:100%;animation:wave13 1.7s ease infinite}
+@keyframes wave13{0%{transform:scale(.45);opacity:.1}18%{opacity:1}78%,100%{transform:scale(1.85);opacity:0}}
+.wave13.late13{animation-delay:.28s}
+.pipe.used13 .object-view{box-shadow:0 0 24px #71c3d35c;filter:contrast(1.18)}
+.line13x{display:flex;position:absolute;inset:0 5.5%;align-items:center;justify-content:center;color:#fffae5;text-shadow:0 1px 4px black;font-size:clamp(16px,7cqw,33px)}
+.line13x i{flex:1;text-align:center;font-style:normal;padding:.35em 0;border-bottom:2px solid transparent;background:#0d161baf}
+.line13x .selected13{border-bottom-color:#e7c185;background:#422b19ba}
+.ridge .object-view{background:#111b1e}
+.photo13{position:absolute;left:0;top:5%;width:52%;height:90%;overflow:hidden}
+.recent13{left:auto;right:0;transform:translateX(calc(-46% * var(--p)));box-shadow:-4px 0 8px #0a171c60}
+.ridge .photo13:first-child{transform:translateX(calc(46% * var(--p)))}
+.used13 .recent13{opacity:.62}
+.photo13:after{content:'';position:absolute;left:30%;top:60%;width:30%;height:18%;background:#19130f90;clip-path:polygon(0 28%,45% 58%,36% 6%,52% 53%,65% 0,57% 57%,94% 12%,63% 61%,100% 51%,56% 68%,47% 100%,43% 65%)}
+.door .object-view{background:#18242a url(../art/portrait.webp) center 35%/cover}
+.door13{transform:translateX(calc(-61% * var(--p)))}
+.path13{position:absolute;inset:0;width:100%;height:100%}
+.path13 path:last-child{transition:stroke-dashoffset .46s}
+.receiver13{display:grid;position:absolute;place-items:center;left:50%;top:50%;transform:translate(-50%,-50%);background:#0d2020ba;border-radius:100%;border:2px solid #e0faf4;color:#fff;font-size:clamp(18px,6vw,30px);width:min(60cqh,110px);aspect-ratio:1}
+.ring .receiver13{animation:phone13 2.7s ease-out infinite}
+@keyframes phone13{0%,22%{box-shadow:0 0 0 1px #bbfce0}15%,38%{box-shadow:0 0 0 22px #bbfce000}100%{box-shadow:none}}
+.pillow .object-view{background-image:url(../art/mPillow.webp)}
+.dent13{opacity:var(--p)}
+#app #play .object13~#page .readBar #next{font-size:clamp(14px,4.2vw,17px);white-space:nowrap}
+#app #play .object13~#page .readBar{gap:.25em}
+#app #play .object13~#page .readBar #hist{letter-spacing:0}
+@media(max-height:450px) and (orientation:landscape){
+ #app #play:has(.object13) #page{width:54%;left:44%;transform:none;bottom:5%;max-height:70%}
+ #app #play .object13{left:22%;top:64px!important;width:40%;height:calc(100% - 82px)!important}
+ #app #play .object13.tiny13 .object-view{display:block}
+}
+#app[data-dry] #rain{visibility:hidden}
+#resumeNoise{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 75px);z-index:20;border:1px solid #d3ba88;color:#fff4da;background:#152029f0;padding:8px 14px;min-height:44px;border-radius:22px;font-size:15px}
+.path .object-view,.pipe .object-view{background-position:center}
+.path13{overflow:hidden}
+.pipe .wave13{translate:-50% -50%;left:calc(50% + max(17.6cqw,17.6cqh));top:calc(50% - max(5cqw,5cqh));width:clamp(28px,14cqw,70px)}
+.pipe .wave13:not(.used13 *){opacity:.42}
+.pipe .object-view:before{content:"";position:absolute;inset:0;background:var(--art13) center/cover;clip-path:circle(max(8.9cqw,8.9cqh) at calc(50% + max(17.6cqw,17.6cqh)) calc(50% - max(5cqw,5cqh)))}
+.pipe.used13 .object-view:before{animation:twoKnocks13 .62s both}
+@keyframes twoKnocks13{0%,12%,47%,62%,100%{translate:0}4%,51%{translate:1px -2px}9%,56%{translate:-1px 1px}}
+.still .pipe .object-view:before{animation:none}
+.still .wave13{transform:translate(-50%,-50%)}
+.chosen13 .line13x i:not(.selected13){color:#e7edeb23;backdrop-filter:blur(5px);text-shadow:none;background:#84979a7a}
+.date:not(.used13) .stamp13,.ticket:not(.used13) .stamp13{filter:brightness(.25) blur(5px)}
+.paper .slip13{opacity:var(--p)}
+.height .view13{inset:0;background-position:50% 0;background-size:cover;transform:translateY(calc(25% - var(--p)*14%)) scale(1.42);transform-origin:50% 30%}
+.height .frame13{background:linear-gradient(transparent 31%,#241910 31% 33%,#856948 33.6%,transparent 34%)}
+.height .object-view{background:linear-gradient(#150f09,#533d2b)}
+@media(max-height:700px){
+ .notice13,.slip13{font-size:clamp(12px,4.2vw,15px);padding:5px 9px;line-height:1.35}
+ .slip13{top:32%}
+ .actions13{gap:4px}
+}
+
+#app:has(#sheet[open]) :is(#world,#stage,#play,#vision) *{animation-play-state:paused!important}
+#app #sheet .history .hear13,#app #sheet .history .soundNote13{display:flex;color:#e3c89e;font-size:.9rem;gap:.65em;align-items:center;min-height:44px;border:1px solid #baa07963;border-radius:8px;margin:-4px 0 20px;padding:7px 12px;line-height:1.65;letter-spacing:.025em;background:#68533d24;text-align:left;max-width:100%}
+#app #sheet .hear13 svg{width:20px;height:20px;flex:none}
+#app #sheet .hear13.hearing{animation:hear13 1.1s ease-out}
+@keyframes hear13{0%,25%{background:#83603c;color:#fff}100%{background:#68533d24}}

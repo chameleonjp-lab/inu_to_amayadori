@@ -1,0 +1,15 @@
+/* The sunny cover keeps its own animation. */
+.dog-parts>canvas{pointer-events:none;backface-visibility:hidden}
+.dog-parts>[hidden]{display:none!important}
+.visitor>.face{
+ position:absolute;inset:0;pointer-events:none;transform-origin:50% 100%;
+ background:url(../art/p3-visitor.webp) center/contain no-repeat;
+}
+/* Transparent lids share the exact background rectangle with the unchanged open painting. */
+#app[data-animate=yes]:not(.warm):not(.still) .roomFrame[data-paint=p3-genkan][data-blink=yes]{
+ background-image:url(../art/r32-lids.webp),url(../art/p3-genkan.webp)!important
+}
+#app[data-mode=play][data-animate=yes]:not(.warm):not(.still) .visitor>.face{
+ animation:inhale 5.7s ease-in-out infinite
+}
+@keyframes inhale{0%,86%,100%{transform:none}39%{transform:scale(1.002,1.005)}}

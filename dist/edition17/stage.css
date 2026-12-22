@@ -1,0 +1,294 @@
+/* Speech frames. Shape, materials and the label silhouette all identify the voice. */
+#app:not(.daytime):not(.cinema)[data-mode=play] #play #page[data-voice=self]{
+ border:1px solid #6e9caa98;border-left:3px solid #83b5c6;border-radius:1px 16px 16px 1px;
+ background:radial-gradient(ellipse at top left,#1c3643bd,transparent 70%),linear-gradient(120deg,#0b1920f2,#070f16f9 70%);
+ box-shadow:0 -8px 42px #02040666,0 14px 32px #0009,inset 0 0 0 4px #0a182583
+}
+#app:not(.daytime) #speaker[data-voice=self]{
+ border:1px solid #91c2d0ad;border-bottom:0;border-radius:10px 10px 0 0;
+ background:linear-gradient(115deg,#244354,#132731);color:#d7f5fe;box-shadow:0 -5px 14px #0005;
+}
+#app:not(.daytime):not(.cinema)[data-mode=play] #play #page[data-voice=dog]{
+ border-radius:0;border:1px solid #bc8759a8;border-block:3px double #d4a26cbd;
+ background:linear-gradient(120deg,#2c1007a1,#100706e8),url(../art/latch.webp) center 12%/140% auto;
+ box-shadow:inset 0 0 0 4px #1008069c,inset 0 0 45px #100704,0 8px 44px #120204;
+}
+#app:not(.daytime) #page[data-voice=dog] #words{color:#ffe4b8;text-shadow:0 1px 6px #060203,0 1px 3px #000}
+#app:not(.daytime) #speaker[data-voice=dog]{
+ background:linear-gradient(120deg,#67291d,#2f110c);color:#ffe0a9;
+ border:3px double #d8ac72;border-bottom:none;border-radius:0;gap:9px;
+ padding:.36em 1.04em .42em;letter-spacing:.18em;box-shadow:0 -5px 10px #0007
+}
+#app #speaker[data-voice=dog]:before,#caption[data-voice=dog] #voice:before{
+ content:"";width:13px;height:15px;display:inline-block;
+ background:linear-gradient(106deg,transparent 12%,#f6c991 14% 20%,transparent 22% 38%,#f5d4a2 40% 49%,transparent 51% 66%,#f9d096 68% 75%,transparent 77%);
+ transform:none;box-shadow:none
+}
+#app:not(.daytime) #page[data-voice=self]:before{display:none}
+#app:not(.daytime) #page[data-voice=dog]:before{width:9px;height:9px;top:5px;left:auto;right:6px;border-left:0;border-top:2px solid #cfa66b;border-right:2px solid #cfa66b}
+#app:not(.daytime) #play #page[data-voice=dog] .choice{color:#fff2d9;background:linear-gradient(105deg,#98653b3f,#1f1009a1);border-top-color:#9c6b49}
+#app:not(.daytime) #play #page[data-voice=self] .choice{background:linear-gradient(105deg,#33536566,#0c152152);border-top-color:#65879d7a}
+#app:not(.daytime) #page[data-voice=self] #next:after{background:#a0d4e8;box-shadow:0 0 8px #98d5f359;border-radius:50%}
+#app:not(.daytime) #page[data-voice=dog] #next:after{background:#e5ac69;box-shadow:0 0 8px #e3965244}
+#app #play .settling :is(#next,.choice,#inspect),#app .settling:is(#next,#careNext,#vAction){opacity:.64}
+#app #page .nudge{animation:nextCue .54s ease-out}
+@keyframes nextCue{45%{color:#f8dfa4;transform:translateX(-4px)}}
+#app:not(.cinema) #page #words .jp-line{animation:none!important}
+#app #play.reading,#app #play.reading #page{cursor:default}
+/* An ordinary local progress photo, viewed on the same computer as before. */
+#app:is([data-place=dig]) .reportPhoto{
+ position:absolute;top:max(12%,calc(var(--top) + 60px));left:50%;width:min(87vw,53vh);
+ transform:translateX(-50%);box-shadow:0 16px 43px #000c,0 0 0 1px #809fa584,0 0 0 6px #0c1518;
+ color:#334048;background:#e6e5dc;text-align:left;
+ font:500 clamp(12px,1.7dvh,16px)/1.95 "Hiragino Sans",sans-serif;letter-spacing:.08em;
+ overflow:hidden
+}
+#app .reportPhoto span{padding-left:1em}
+.reportPhoto div{aspect-ratio:3/2;background:url(../art/highland.webp) 51% 60%/100% auto no-repeat}
+#app[data-place=dig][data-part="6"] .reportPhoto div{background-position:100% 54%;background-size:242% auto;animation:focusValve 1.35s both}
+@keyframes focusValve{from{background-size:100% auto;background-position:51% 60%}}
+#app[data-place=dig]:has(.reportPhoto) #shade{background:linear-gradient(#04090a8a,#030509a3)}
+/* The wheelbarrow and valve flank the stack. Keep both sides in view on phones. */
+#app[data-shot="highland-night"] #stage .trace{background-position:center 31%}
+@media (max-aspect-ratio:2/3){
+ #app[data-shot="highland-night"] #stage .trace{
+  background:var(--photo) center top / max(100vw,49vh) auto no-repeat #030608;
+  mask-image:none
+ }
+ #app[data-shot="highland-night"] #stage .trace:after{
+  background:linear-gradient(#0009,transparent 22%,transparent 46%,#030608 max(73vh,149vw))
+ }
+}
+#app[data-place=letters] #stage .trace{background-position:60% 48%;mask-image:linear-gradient(#000 60%,transparent)}
+#app[data-place=letters] #stage .trace:before{
+ content:"";position:absolute;inset:0;background-image:radial-gradient(ellipse 1.2px 11px at 20% 30%,#cde6f169,transparent),radial-gradient(ellipse 1.3px 9px at 72% 65%,#d5f4ff70,transparent);background-size:94px 189px,75px 215px;animation:glassRain 1.6s linear infinite;
+}
+@keyframes glassRain{to{background-position:-94px 567px,-75px 430px}}
+#app[data-place=letters] .sign{box-shadow:0 12px 66px #0008;border:1px solid #b4cbd025}
+#app[data-place=letters] .sign strong{color:#f4dabb}
+#app[data-place=letters] .sign:not(.wiped) strong{visibility:hidden}
+#app[data-place=letters] .sign.wiped strong{animation:wetLetters 1s both}
+@keyframes wetLetters{from{opacity:0;filter:blur(7px)}to{opacity:1;filter:none}}
+/* The towel follows the finger. Highlights travel down individual locks of fur. */
+#app .toweling .droplet{
+ width:57px;height:66px;background:radial-gradient(ellipse,#88b3d455 0%,#2e516b38 34%,transparent 69%);
+ border:0;box-shadow:none;transition:opacity .24s;filter:drop-shadow(0 1px 3px #04080f)
+}
+#app .toweling .droplet:after{display:none}
+#app .droplet b{
+ position:absolute;left:44%;top:34%;width:10px;height:18px;
+ border-radius:84% 27% 68% 64% / 88% 56% 40% 36%;
+ background:radial-gradient(ellipse at 32% 22%,#fff 5%,#e7fcffac 13%,transparent 27%),radial-gradient(ellipse at 54% 83%,#daecffea,transparent 51%),linear-gradient(#b7d8ef70,#071d33b2);
+ border:1px solid #beedffad;box-shadow:0 0 9px #b5e3ff87;
+ animation:condense 3.1s infinite var(--lag) ease-in-out
+}
+#app .droplet b:nth-child(2){left:72%;top:19%;height:11px;width:6px;animation-duration:2.4s}
+#app .droplet b:nth-child(3){left:21%;top:60%;height:9px;width:5px;animation-duration:3.9s}
+@keyframes condense{0%,100%{transform:translateY(-5px) scale(.72);opacity:.7}65%{transform:translateY(6px) scale(1.2);opacity:1}}
+#app .toweling .towel{width:106px;height:106px;background:url(../art/cloth.webp) center/contain no-repeat;border:0;box-shadow:none;filter:drop-shadow(0 6px 7px #0008);rotate:5deg}
+#app .toweling .droplet.gone{opacity:0;transform:translate(-50%,-60%) scale(.25);transition:opacity .43s,transform .44s}
+#app #page:has(#task) .readBar{justify-content:space-between;padding-inline:6px}
+#app #page .careName{font-size:.88rem;color:#ede5ce;letter-spacing:.085em}
+#app.wiping #task .careName{display:none}
+#app #careHint{font-size:clamp(.88rem,3.7vw,1rem);letter-spacing:.035em;line-height:1.55;color:#efd9af}
+#app #task.success #careHint{color:#d6e9db}
+#app #task.success #careHint:before{content:"✓ 完了　";color:#a7dbc4}
+#app #careNext{border-bottom:1px solid #a5d4d8;min-width:5em;color:#cff7f4;min-height:44px}
+#app #careNext:after{content:"›";font-size:1.2em}
+#app .toweling:focus-visible{outline-offset:-6px}
+#app #page:has(.task) #words{min-height:0}
+/* Action, transition and reading are mutually exclusive. */
+#studio,#vHold,#vAlt{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#vision[data-phase="read"] #studio,#vision.busy #studio{cursor:default}
+#operation{position:absolute;left:max(var(--sides),5%);top:max(var(--top),3%);color:#f9e2b5;background:#050b10c9;box-shadow:0 0 28px #0006;padding:9px 15px 10px;pointer-events:none;min-width:104px;font-size:14px;letter-spacing:.14em;text-align:center;border:1px solid #b6996f80}
+#operation i{display:block;position:absolute;height:2px;bottom:0;left:0;background:linear-gradient(90deg,#f4d99f var(--progress),transparent var(--progress));width:100%}
+#vision[data-phase="read"] #operation{color:#b9e8d6;border-color:#87ad9e85}
+#vision[data-phase="read"] #operation i{background:#82a199}
+#caption{gap:0}
+#caption #voice{font-size:.93rem;letter-spacing:.14em;line-height:1.65}
+#caption[data-voice=self] #voice,#caption[data-voice=self] #speech{padding-inline:14px;border-left:2px solid #88baca;background:linear-gradient(100deg,#102733bf,#05090e22)}
+#caption[data-voice=self] #voice{color:#c9e7f3;padding-top:6px;border-radius:0 10px 0 0}
+#caption[data-voice=self] #voice:before{width:5px;height:5px;border-radius:50%;box-shadow:none}
+#caption[data-voice=dog] #voice,#caption[data-voice=dog] #speech{padding-inline:13px;background:linear-gradient(100deg,#411d13d6,#150803b3);color:#ffe0ad}
+#caption[data-voice=dog] #voice{border-top:3px double #cc9868;padding-top:5px}
+#caption[data-voice=dog] #speech{border-bottom:3px double #cc9868}
+#caption #speech{min-height:3.6em;padding-block:5px;margin:0 0 8px;line-height:1.68;letter-spacing:.03em}
+#caption .verbs button:is(#vHold,#vAlt){border:1px solid #aa946ab3;background:linear-gradient(90deg,#8f623a5c var(--progress),#16141480 var(--progress));min-height:48px;font-size:1rem;letter-spacing:.035em}
+#caption .verbs button:is(#vHold,#vAlt):after{display:none}
+#caption .verbs:has(#vAlt:not([hidden])) button:is(#vHold,#vAlt){font-size:clamp(.84rem,3.72vw,1rem);padding:5px 2px;line-height:1.5;letter-spacing:0}
+#caption .verbs button#vAction{min-height:52px;margin-top:5px}
+#caption #aid{font:400 clamp(.78rem,3.35vw,.92rem)/1.6 "Hiragino Sans",sans-serif;text-align:center;letter-spacing:.02em;color:#c7c5b9;padding-bottom:6px;text-shadow:0 2px 5px #000}
+#vision.busy #vSkip{pointer-events:none;opacity:.46}
+#app.still :is(.droplet b,.reportPhoto div,.sign.wiped strong),#app.still #stage .trace:before{animation:none!important}
+@media(max-height:710px){
+ #app[data-place=dig] .reportPhoto{width:min(78vw,43vh);top:calc(var(--top) + 50px)}
+ #caption #speech{font-size:1rem;line-height:1.52;padding-block:4px;min-height:3.1em;margin-bottom:5px}
+ .big #caption #speech{font-size:1.12rem}
+ #caption #aid{font-size:.78rem;padding-bottom:5px}
+ #caption .verbs button:is(#vHold,#vAlt,#vAction){min-height:44px}
+}
+@media(max-width:360px){
+ #app[data-place=dig] .reportPhoto{width:min(72vw,37vh)}
+ #app #play #page:has(.task) #words{font-size:.96rem}
+ #app #play #page:has(.task) .readBar{margin-top:3px}
+ #caption #aid{font-size:.73rem}
+}
+@media(min-aspect-ratio:6/5) and (max-height:650px){
+ #app[data-place=dig] .reportPhoto{top:9%;width:36vw;left:23%}
+ #caption .credits button{font-size:.8rem}
+}
+#app:not(.daytime):not(.cinema)[data-mode=play] #play #page[data-voice=dog]{
+ background:linear-gradient(115deg,#2b1008b5,#130908ed),url(../art/latch.webp) left 32%/280% auto
+}
+#app:is([data-place=dig]):has(.reportPhoto) #world{filter:brightness(.68) blur(4px)}
+#app:is([data-place=dig]) #stage .reportPhoto{
+ --report-width:min(91vw,57vh,var(--photoMax,52vh));
+ width:var(--report-width);
+ /* The spare width of a 3:2 photo divided by three gives half the free height. */
+ top:calc(var(--photoTop,12vh) + min(10vh, (var(--photoMax,52vh) - var(--report-width)) / 3));
+ animation:slideFocus .38s ease-out both
+}
+@keyframes slideFocus{from{filter:brightness(.5);margin-top:4px}}
+#app[data-place=dig] .reportPhoto span{font-size:clamp(11px,1.7vh,15px);letter-spacing:.05em;display:block;line-height:1.85;white-space:nowrap}
+#app[data-place=dig] .reportPhoto:before{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,#e6f5ff13,transparent 52%);background-size:195% 100%;animation:glassGlow 6s ease-in-out infinite alternate}
+@keyframes glassGlow{from{background-position:84% 0}to{background-position:14% 0}}
+#app[data-place=mountain]:is([data-part="3"],[data-part="4"],[data-part="5"],[data-part="6"],[data-part="7"]) #stage .trace:before{
+ content:"";position:absolute;inset:-12%;
+ background:radial-gradient(ellipse 39% 32% at 48% 38%,#ffe9b60e,#08121455,#030405ce);
+ animation:torch 5.5s ease-in-out infinite alternate
+}
+@keyframes torch{0%{transform:translate(-7%,6%)}42%{transform:translate(4%,0)}75%{transform:translate(6%,3%)}to{transform:translate(2%,-4%)}}
+#app[data-place=letters][data-part="1"] #words{animation:none!important;opacity:1}
+#app.still .reportPhoto,#app.still .reportPhoto:before{animation:none!important}
+#app #play #page :is(.task.success) #careHint{color:#fff4d9}
+@media(min-aspect-ratio:6/5) and (max-height:650px){
+ #app:is([data-place=dig]) #stage .reportPhoto{width:min(36vw,66vh);top:18%}
+}
+/* Full-frame shots never show another place behind the lower edge of the image. */
+#app[data-shot] #stage .trace{
+ background-color:#030608;background-repeat:no-repeat;mask-image:none
+}
+#app[data-shot] #stage .trace:after{
+ background:linear-gradient(#02050788,transparent 21%,transparent 47%,#030608 84%)
+}
+#app[data-shot] #stage :is(.hit,.calls,.returning,.noon-clock){position:absolute;z-index:2}
+#app[data-shot=umbrella] #stage .trace,#app[data-shot=ears-glass] #stage .trace{--cx:46%;--offset:10vh}
+#app[data-shot=pipe-window] #stage .trace,#app[data-shot=pot-tag] #stage .trace{--cx:66%}
+#app[data-shot="lid-down"] #stage .trace{--offset:-9vh}
+#app[data-shot="table-leg"] #stage .trace{--cx:41%;--offset:-8vh}
+#app[data-shot=wallet] #stage .trace,#app[data-shot=guest-shoes] #stage .trace{--offset:-11vh}
+#app[data-shot=wet-paw] #stage .trace{--cx:60%}
+#app[data-shot=clear-road] #stage .trace{--cx:54%}
+#app[data-shot="tagwood"] #stage .trace{--span:max(111vw,79vh);--offset:-5vh}
+#app[data-shot="tagwood"] #stage .trace .tag-note{
+ position:absolute;top:calc(50% - 4vh);left:50%;transform:translate(-50%,-50%);
+ color:#271405;font:600 clamp(14px,2.9vh,25px)/1.54 "Yu Mincho","Hiragino Mincho ProN",serif;
+ text-align:center;letter-spacing:.03em;white-space:nowrap
+}
+.tag-note small{display:block;font-size:.8em;margin-top:.85em}
+@media(max-aspect-ratio:1/1){
+ #app[data-shot]:not([data-shot=highland-night],[data-shot=summit],[data-shot=spring-now],[data-shot=fissure],[data-shot=boot-tip],[data-shot=pane],[data-shot=slipper]) #stage .trace{
+  background-size:var(--span,max(100vw,73vh)) auto;
+  background-position:var(--cx,50%) var(--offset,0px)
+ }
+ #app[data-shot] #stage .trace:after{
+  background:linear-gradient(#0205087d 0%,transparent 19%,transparent 44%,#030608 calc(var(--offset,0px) + 72vh))
+ }
+ #app:is([data-shot=ears-glass],[data-shot=umbrella]) #stage .trace:after{
+  background:linear-gradient(#030608 10vh,transparent 17vh,transparent 52%,#030608 82%)
+ }
+ #app:is([data-shot=summit],[data-shot=spring-now],[data-shot=boot-tip],[data-shot=fissure]) #stage .trace{
+  background-size:max(100vw,53vh) auto;background-position:center top
+ }
+ #app[data-shot=summit] #stage .trace:after{background:linear-gradient(transparent 43%,#1b7293 79%)}
+ #app[data-shot=summit] #stage .trace{background-color:#1b7293;box-shadow:none}
+ #app[data-shot=tagwood] #stage .trace .tag-note{
+  top:calc(var(--span)*.456 + var(--offset));font-size:calc(var(--span)*.034)
+ }
+ #app[data-shot=slipper][data-place=photo][data-part="1"] #stage .trace{
+  background-size:520% auto;background-position:72% 82%
+ }
+ #app[data-shot=slipper][data-place=food] #stage .trace{
+  background-position:center 10vh;background-size:max(100vw,58vh) auto
+ }
+ #app[data-shot=slipper][data-place=food] #stage .trace:after{background:linear-gradient(#030608 10vh,transparent 18vh,transparent 46vh,#030608 68vh)}
+ #app[data-shot=highland-night][data-part="3"] #stage .trace{background-size:max(125vw,66vh) auto;background-position:75% 0%}
+}
+@media(min-aspect-ratio:1/1){
+ #app[data-shot=tagwood] #stage .trace{background-size:auto 107%;background-position:center}
+ #app[data-shot=tagwood] #stage .trace .tag-note{font-size:min(3vh,23px);top:45%}
+ #app[data-shot] #stage .trace{background-position:var(--cx,50%) 43%}
+ #app[data-shot=umbrella] #stage .trace,#app[data-shot=ears-glass] #stage .trace{background-position:center 4%}
+ #app:is([data-shot=wallet],[data-shot=table-leg],[data-shot=guest-shoes],[data-shot=lid-down]) #stage .trace{background-position:center 74%}
+}
+#app[data-shot=sun-lap] #stage .trace{background-position:center top}
+#app[data-shot] #stage .trace .tag-note{z-index:1}
+#app[data-shot] #stage .trace{overflow:hidden}
+#app[data-shot=quilt-morning]:not(.still) #stage .trace{transform-origin:50% 45%;animation:quiltRise 5s ease-in-out alternate infinite}
+@keyframes quiltRise{to{transform:scale(1.009,1.024)}}
+#app:is([data-shot=cushions],[data-shot=bare-mat],[data-shot=bed-phone],[data-shot=phone-touch]) #stage .trace{filter:brightness(.71)}
+#app:is([data-shot=fissure],[data-shot=boot-tip]) #stage .trace{background-position:center top}
+#app[data-shot=boot-tip]:not(.still) #stage .trace{animation:bootLight 1s ease-out both}
+@keyframes bootLight{from{filter:brightness(.55)}}
+#app[data-place=hot]:not(.still) #stage .trace:before,#app[data-shot=summit]:not(.still) #stage .trace:before{
+ content:"";position:absolute;inset:0;background:radial-gradient(ellipse 10% 22% at 49% 43%,#f2fcff48,transparent);
+ animation:ventSteam 4.6s ease-in-out infinite
+}
+@keyframes ventSteam{0%{opacity:0;transform:translate(3%,5%)}50%{opacity:.86}100%{opacity:0;transform:translate(-5%,-12%)}}
+#app[data-place=spring]:is([data-part="2"],[data-part="3"]) #world{
+ filter:saturate(.35) brightness(.75)
+}
+#app[data-place=spring]:is([data-part="2"],[data-part="3"]) #shade{background:linear-gradient(transparent 39%,#02040962 53%,#010205f0 72%)}
+#app[data-place=mountain] #world{visibility:hidden}
+#app[data-place=mountain] #shade{background:#030608}
+#app[data-place=mountain] #stage .trace{background-color:#030608}
+#app[data-place=dig]:has(.reportPhoto) #rain,#app[data-shot] #rain{visibility:hidden}
+#app[data-shot=highland-night] #stage .trace:before{opacity:.78}
+#app[data-place=work][data-shot=bend] #stage .trace{filter:saturate(.51) sepia(.24)}
+#app[data-shot=bed-phone] #stage .trace{filter:brightness(.96)}
+#app[data-shot=phone-touch] #stage .trace{filter:brightness(.74) saturate(.7)}
+/* Follow the pedestrian on the forest section. Only the road beyond the glass
+   is in frame. The view from the cab is reserved for the following scene. */
+#app[data-place=run][data-part="1"] #stage .trace{
+ --span:max(186vw,152vh);background-size:var(--span) auto;
+ background-position:55% calc(var(--span) * -.071)
+}
+#app[data-place=run] .boundary{
+ position:absolute;top:28%;right:12%;text-align:center;transform:perspective(500px) rotateY(-13deg) rotate(2deg);
+ background:linear-gradient(115deg,#26373bd0,#060d16a6),url(../art/latch.webp) center 32% / 220% auto;
+ border:2px solid #999e94;box-shadow:0 5px 18px #0008;color:#dedcc9;
+ font:500 clamp(14px,2.7vh,24px)/1.5 "Hiragino Sans",sans-serif;
+ padding:.35em 1.05em;letter-spacing:.13em
+}
+.boundary:after{content:"";position:absolute;top:100%;height:20vh;left:48%;width:.45em;background:linear-gradient(90deg,#202626,#7d8176,#131512)}
+#app[data-place=hot][data-shot=summit] #stage .trace{filter:brightness(.64) saturate(.43);box-shadow:inset 0 0 90px #0009}
+#app[data-place=hot][data-shot=summit] #stage .trace:after{background:linear-gradient(#060b1775,transparent 41%,#040607 73%)}
+#app[data-place=tie] #stage .trace .tag-note{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:500;transform:translate(-50%,-50%) rotate(-3deg);font-size:clamp(16px,3.4vh,30px)}
+#app[data-place=mountain][data-part="3"] #stage .trace:before{background:radial-gradient(ellipse 32% 24% at 69% 30%,#ffedc737,transparent 65%,#01071132)}
+#app:is([data-shot=bare-mat],[data-shot=cushions]) #stage .trace{--offset:-6vh}
+#app[data-shot=pot-tag] #stage .trace{--offset:-7vh}
+#app[data-shot=pipe-window] #stage .trace{--offset:-5vh}
+#app:is([data-shot=pipe-window],[data-shot=pot-tag],[data-shot=table-leg],[data-shot=guest-shoes]) #stage .trace:after{background:linear-gradient(#020508b0 0,transparent 23%,transparent 43%,#030608 calc(var(--offset,0px) + 72vh))}
+#app[data-shot=lid-down] #stage .trace{--span:max(100vw,66vh);--offset:-7vh}
+#app[data-shot=lid-down] #stage .trace:after{background:linear-gradient(#020508a8,transparent 18%,transparent 46%,#030608 59%)}
+#app[data-shot=slipper][data-place=photo][data-part="1"] #stage .trace{filter:blur(1.3px) brightness(.7)}
+#app[data-place=quilt]:not(.still) #stage .trace:before{
+ content:"";position:absolute;inset:0;background:radial-gradient(ellipse 30% 18% at 45% 28%,#c4d6ff24,transparent);animation:quiltShadow 4.2s ease-in-out alternate infinite
+}
+@keyframes quiltShadow{from{opacity:.18}to{opacity:.92}}
+#app[data-place=dig][data-part="7"]:not(.still) #stage .trace{animation:pipeTap .84s ease-out}
+@keyframes pipeTap{0%,45%{transform:translateX(0)}2%,47%{transform:translateX(1px)}12%,57%,100%{transform:translateX(0)}}
+/* Closed frosted door on the very first sighting. It slides clear before
+   the existing profile animation can be started. */
+#app.daytime[data-place=outside][data-part="0"] #stage:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,#62503b91 2%,transparent 2.8% 96%,#5a4134b0 96.8%),
+ repeating-linear-gradient(90deg,#c0eff32e 0,#ddf5fd40 1.5px,#7aa9b526 3px,transparent 5px),
+ linear-gradient(25deg,#5bc5cc28,#fffffb24);
+ -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)
+}
+#app[data-place=run][data-part="1"] #stage .trace:before,
+#app[data-shot=umbrella] #stage .trace:before{
+ content:"";position:absolute;inset:0;background:radial-gradient(ellipse 1px 9px at 24% 37%,#d3ecff85,transparent) 0 0/91px 167px;
+ animation:glassRain 1.9s linear infinite;pointer-events:none
+}

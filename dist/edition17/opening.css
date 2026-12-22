@@ -1,0 +1,134 @@
+/* A summer shower. The palette belongs to the opening, not the save slot. */
+@font-face{font-family:"Amayadori Maru";src:url(../art/amayadori.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
+#app:is([data-mode=home],.daytime){
+ --round:"Amayadori Maru","Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro",ui-rounded,"Hiragino Sans","Noto Sans CJK JP",sans-serif;
+ font-family:var(--round);font-weight:700;color:#165864;color-scheme:light
+}
+#app.daytime #world{background:#99dbe6}
+#app.daytime #world:after{display:none}
+#app.daytime .scene.lore{background-color:#a1e5ef;background-image:url(../art/afternoon.webp);animation:none}
+#app.daytime #shade{background:linear-gradient(0deg,#077e9455,transparent 31%,transparent 88%,#4dbfc52e);pointer-events:none}
+#app.daytime .scene.cover{background-image:url(../art/sunny.webp)}
+#app.daytime.still-back .scene.lore{background:url(../art/sunny.webp) 65% center / cover!important}
+#app.daytime #status{
+ gap:.7em;background:#fffff4f5;box-shadow:0 3px 0 #087d8094,0 4px 14px #00575538;
+ padding:.49em .89em .54em;border:2px solid white;border-radius:20px;text-shadow:none;color:#066872;
+}
+#app.daytime .day{font-size:1.03rem;letter-spacing:.07em;line-height:1.12}
+#app.daytime .day small{font-size:.76rem;color:#25848a;margin-top:.37em;letter-spacing:.04em}
+#app.daytime .love{font-size:.85rem;padding-left:.88em;letter-spacing:.025em;border-color:#9bd7d3;line-height:1.22}
+#app.daytime .pips{gap:3px;filter:none;margin-top:6px}
+#app.daytime .pips i{width:8px;height:8px;border-radius:50%;border:1px solid #79bdba;background:#ddf3ed;transform:none}
+#app.daytime .pips .on{background:#ff775b;border-color:#f25443}
+#app.daytime #tools{padding-top:4px}
+#app.daytime #play #page{
+ background:linear-gradient(132deg,#fffef6fc,#fffefa 73%,#f1fbf7);
+ border:3px solid white;border-radius:24px;
+ box-shadow:0 5px 0 #1b898dc7,0 10px 26px #06475d59,inset 0 0 0 2px #abe1d7;
+ padding-bottom:clamp(9px,1.8vh,16px);color:#174e5f;
+}
+#app.daytime #page:before{display:none}
+#app.daytime #page #words{color:#254f5a;letter-spacing:.038em;font-weight:700;text-shadow:none}
+#app.daytime #words rt{color:#097c80}
+#app.daytime #hist{color:#21757a;font-size:.91em}
+#app.daytime #next{
+ color:white;background:linear-gradient(160deg,#ff7761,#f45148);border-radius:36px;
+ padding:5px 17px 6px;gap:6px;justify-content:center;min-width:6.4em;min-height:40px;
+ box-shadow:inset 0 -3px #d74935,0 2px 4px #9f4c3726;
+}
+#app.daytime #next:after{box-shadow:none;background:transparent;transform:rotate(45deg);border-style:solid;border-color:#fffde9;border-width:3px 3px 0 0;width:6px;height:6px;border-radius:2px}
+#app.daytime #sheet .history [data-voice=self]{color:#275463}
+#app.daytime .history small{color:#007c82}
+#app.daytime .history .entry{color:#254f5a}
+#app.daytime #play #page #words .jp-line{animation:appear .22s both}
+#app.daytime #next:active{transform:translateY(2px)}
+#app.daytime button:focus-visible{outline-color:#137f82}
+
+/* Independent name tag. Its baseline is outside of the scrollable article. */
+#speaker{
+ position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;
+ box-sizing:border-box;isolation:isolate;pointer-events:none;white-space:nowrap;
+ color:var(--who);background:linear-gradient(120deg,#17232c,#0a1016);
+ border:1px solid var(--edge);border-radius:3px;box-shadow:0 2px 9px #0007;
+ font-weight:650;font-size:clamp(.95rem,1.3vw,1.13rem);line-height:1.22;
+ min-width:4.25em;letter-spacing:.14em;text-indent:.14em;
+ padding:.33em 1.08em;transform:translateY(calc(-100% + 2px));
+ --who:#fcf0d5;--edge:#c9b18e;
+}
+#speaker[data-voice=self]{--who:#d4f1ff;--edge:#82adc5}
+#speaker[data-voice=dog]{--who:#ffdaae;--edge:#d5a170;background:linear-gradient(110deg,#271b18,#150f0d)}
+#app[data-place=god][data-part="3"] #speaker{--who:#ff8a77;--edge:#bd4336}
+#app.daytime #speaker{
+ min-width:4.9em;padding:.38em 1.18em;gap:.53em;
+ transform:translateY(calc(-100% + 6px)) rotate(-2deg);border:2px solid white;
+ box-shadow:0 2px 0 #03767496,0 4px 8px #07596935;
+ color:#fff;background:#008e89;font-weight:700;border-radius:20px 20px 18px 7px;
+}
+#app.daytime #speaker svg{display:block;width:1em;height:1em;fill:#fff9d5;stroke:none}
+#app:not(.daytime) #speaker svg{display:none}
+#app[data-mode=play]:not(.cinema) #page{max-height:calc(100% - var(--top) - var(--safe) - 117px)}
+#app:not(.cinema) #page:not(:has(#task)) #words{margin-top:.09em}
+#app:not(.cinema) #page:not(:has(#task)) #words:has(ruby){margin-top:.42em}
+#app:not(.cinema) #page:not(:has(#task)) .readBar{margin-top:.58em}
+#app.preparing #page #words{margin-top:0}
+#app .history small{display:table;line-height:1.4;border:1px solid currentColor;border-radius:4px;padding:2px .76em;margin:0 0 .46rem;opacity:1;letter-spacing:.12em}
+#app.daytime .history small{border-radius:1rem}
+/* The dog's silhouette stays behind the dialogue. */
+#visitor{position:absolute;pointer-events:none;transform-origin:50% 87%;user-select:none}
+#app.daytime #visitor{filter:drop-shadow(1px 3px 7px #0037413d)}
+#app.daytime:not(.rotating):not(.no-visitor-motion) #visitor{animation:atDoor 3.7s ease-in-out infinite}
+@keyframes atDoor{0%,100%{transform:scale(1)}42%{transform:scale(1.014,1.023)}}
+#app.rotating #page .readBar{visibility:hidden}
+#app.rotating #play{cursor:default;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#app.rotating.revealed #visitor{filter:brightness(.93) drop-shadow(0 2px 12px #0305098c)}
+#app.rotating.revealed #shade{background:radial-gradient(ellipse at 50% 37%,transparent 24%,#06070ba6 80%,#030404)}
+#app.rotating.revealed:not(.still) #shade:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 15vh 2vh #8c0808ae;animation:afterimage .44s ease-out both}
+@keyframes afterimage{from{opacity:.93}to{opacity:0}}
+#app[data-place=turn] .scene.hero{animation:none}
+#app[data-place=turn][data-part="0"] #words{font-weight:650;letter-spacing:.115em}
+#app[data-place=turn][data-part="0"] #page{border-color:#ad7954}
+#app[data-place=turn][data-part="0"]:not(.still) #world{animation:seeFace .58s cubic-bezier(.18,.68,.34,1) both;transform-origin:50% 26%}
+@keyframes seeFace{from{transform:scale(1.17)}to{transform:scale(1)}}
+@media (max-width:370px){
+ #app.daytime #status{gap:.55em;padding:.43em .54em;border-radius:16px}
+ #app.daytime .day{font-size:.92rem}
+ #app.daytime .day small{font-size:.7rem}
+ #app.daytime .love{font-size:.77rem;padding-left:.6em}
+ #app.daytime .pips{gap:2px}
+ #app.daytime .pips i{width:7px;height:7px}
+ #app.daytime #play #page{border-radius:20px}
+ #speaker{font-size:.88rem}
+}
+@media (max-height:540px) and (orientation:landscape){
+ #app.daytime #status{padding:.25em .7em;gap:.5em;border-radius:15px}
+ #app.daytime .day{font-size:.9rem}
+ #app.daytime .day small{margin-top:.12em;font-size:.72rem}
+ #app.daytime #tools{padding-top:0}
+ #app[data-mode=play]:not(.cinema) #page{max-height:calc(100% - var(--top) - var(--safe) - 87px)}
+ #speaker{font-size:.82rem}
+ #app.daytime #play #page{padding:7px 16px 6px;border-radius:19px}
+ #app.daytime #page #words{line-height:1.53;margin-bottom:0}
+ #app.daytime #page .readBar{margin-top:0!important}
+ #app.daytime #page #next{min-height:36px}
+ #app[data-place=outside] #page{left:66%;width:60%}
+ #app[data-place=outside] #visitor{width:min(40vw,77dvh)!important;height:min(40vw,77dvh)!important;left:-1.5vw!important;top:auto!important;bottom:-5dvh}
+}
+/* On short portrait screens keep the full set of responses visible below the label. */
+@media (max-height:735px) and (orientation:portrait){
+ #app[data-mode=play]:not(.cinema) #page.waiting:has(.choices){
+  max-height:calc(100% - var(--top) - var(--safe) - 97px);
+  padding-block:13px 5px;
+ }
+ #app[data-mode=play] #page.waiting .choices{margin-top:.6em;gap:6px}
+ #app[data-mode=play] #page.waiting .choice{padding-block:6px;min-height:44px;line-height:1.4}
+ #app:not(.cinema) #page.waiting:not(:has(#task)) .readBar{margin-top:.12em}
+}
+@media (max-height:615px) and (orientation:portrait){
+ #app[data-mode=play]:not(.cinema) #page.waiting:has(.choices){padding-block:10px 3px}
+ #app[data-mode=play] #page.waiting:has(.choices) #words{line-height:1.42;margin-bottom:.22em}
+ #app[data-mode=play] #page.waiting .choices{gap:5px;margin-top:.35em}
+ #app[data-mode=play] #page.waiting .choice{padding:4px 9px;line-height:1.29;letter-spacing:.018em;gap:8px}
+}
+@media (max-width:370px) and (max-height:615px){
+ #app.big[data-mode=play] #page.waiting:not(:has(#task)) #words{line-height:1.48}
+}

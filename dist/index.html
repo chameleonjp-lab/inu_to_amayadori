@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja" data-edition="22">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9ae2ec">
+<meta name="description" content="雨の日、うちの玄関に黒い犬が1匹。小さな山の村で、犬と過ごす3日間。">
+<link rel="canonical" href="https://chameleonjp.com/inu_to_amayadori/">
+<title>とある村で犬を雨宿りさせる事になった</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="とある村で犬を雨宿りさせる事になった">
+<meta property="og:description" content="雨の日、うちの玄関に黒い犬が1匹。小さな山の村で、犬と過ごす3日間。">
+<meta property="og:url" content="https://chameleonjp.com/inu_to_amayadori/">
+<meta property="og:image" content="https://chameleonjp.com/inu_to_amayadori/art/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="雨の降る山村を見つめる黒い犬の後ろ姿">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="とある村で犬を雨宿りさせる事になった">
+<meta name="twitter:image" content="https://chameleonjp.com/inu_to_amayadori/art/share.jpg">
+<meta name="twitter:description" content="雨の日、うちの玄関に黒い犬が1匹。小さな山の村で、犬と過ごす3日間。">
+<meta name="twitter:image:alt" content="雨の村を眺める黒い犬の後ろ姿と、ゲームの題字">
+<meta property="og:image:type" content="image/jpeg">
+<link rel="preload" as="font" type="font/woff" crossorigin href="art/amayadori.woff">
+<link rel="preload" as="image" href="art/title.webp">
+<link rel="preload" as="image" href="art/sunny-tall.webp" media="(orientation:portrait)">
+<link rel="preload" as="image" href="art/sunny.webp" media="(orientation:landscape)">
+<link rel="stylesheet" href="edition22/actor.css?v=22.39.0">
+<link rel="stylesheet" href="edition22/play.css?v=22.39.0">
+<link rel="stylesheet" href="edition22/stage.css?v=22.39.0">
+<link rel="stylesheet" href="edition22/locations.css?v=22.39.0">
+<link rel="stylesheet" href="edition22/first.css?v=22.39.0">
+<link rel="stylesheet" href="edition22/night.css?v=22.39.0">
+<link rel="stylesheet" href="edition22/hill.css?v=22.39.0">
+<link rel="stylesheet" href="edition22/return.css?v=22.39.0">
+<link rel="stylesheet" href="edition22/endings.css?v=22.39.0">
+<link rel="stylesheet" href="edition22/cinema.css?v=22.39.0">
+</head>
+<body>
+<main id="app" data-mode="home" class="warm">
+<div id="world" aria-hidden="true"></div>
+<div id="lighting" aria-hidden="true"></div>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div id="turnBox" hidden aria-hidden="true"><canvas id="turnFilm" width="362" height="362"></canvas></div>
+<header><div id="status" hidden></div>
+<div id="tools"><button id="shareHome" aria-label="ゲームをシェア"></button><button id="sound" aria-label="音をオフにする" aria-pressed="true"></button><button id="settings" aria-label="設定"></button></div></header>
+<section id="home">
+<h1><img src="art/title.webp" alt="とある村で犬を雨宿りさせる事になった"></h1>
+<div class="menu"><div id="startArea"></div><nav><button id="book"></button><button id="guide"></button></nav></div>
+</section>
+<section id="play" hidden aria-label="物語">
+<div id="stage" aria-hidden="true"><div id="props"></div></div>
+<div id="reading">
+<div id="subtitle" hidden aria-live="polite"></div>
+<article id="page"><div id="speaker"></div><div id="words" aria-live="polite" lang="ja"></div>
+<div id="reminder" hidden></div>
+<div id="controls" hidden role="group" aria-label="選択肢" aria-describedby="reminder"></div><footer><button id="back" aria-label="1つ前の画面へ戻る">戻る</button><button id="log">読み返す</button><span id="count"></span><button id="next">次へ<span></span></button></footer></article>
+</div></section>
+<section id="result" hidden></section>
+<div id="notice" role="status" hidden></div>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+</main>
+<div id="measureBox" lang="ja" aria-hidden="true" inert></div>
+<script src="edition22/manuscript.js?v=22.39.0"></script>
+<script src="edition22/icons.js?v=22.39.0"></script>
+<script src="edition22/routes.js?v=22.39.0"></script>
+<script src="edition22/motion.js?v=22.39.0"></script>
+<script src="edition22/actor.js?v=22.39.0"></script>
+<script src="edition22/foley.js?v=22.39.0"></script>
+<script src="edition22/direction.js?v=22.39.0"></script>
+<script src="edition22/locations.js?v=22.39.0"></script>
+<script src="edition22/stage.js?v=22.39.0"></script>
+<script src="edition22/cinema.js?v=22.39.0"></script>
+<script src="edition22/share.js?v=22.39.0"></script>
+<script src="edition22/reading.js?v=22.39.0"></script>
+<script src="edition22/play.js?v=22.39.1"></script>
+<script src="edition22/sound.js?v=22.39.0"></script>
+<script src="edition22/first.js?v=22.39.0"></script>
+<script src="edition22/night.js?v=22.39.0"></script>
+<script src="edition22/hill.js?v=22.39.0"></script>
+<script src="edition22/return.js?v=22.39.0"></script>
+<script src="edition22/endings.js?v=22.39.0"></script>
+<script src="integration/starts.js?v=1"></script>
+<script src="edition22/boot.js?v=22.39.0"></script>
+</body></html>

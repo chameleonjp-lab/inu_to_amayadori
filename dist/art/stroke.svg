@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 105" preserveAspectRatio="none">
+<defs>
+<filter id="rough" x="-10%" y="-20%" width="120%" height="140%">
+<feTurbulence type="fractalNoise" baseFrequency=".08 .32" numOctaves="3" seed="12" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="B"/>
+</filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".35 .77" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<linearGradient id="color" x1="0" y1="0.5" x2="1" y2="0.45">
+<stop stop-color="#821512"/><stop offset=".33" stop-color="#b12618"/><stop offset=".65" stop-color="#af2114"/><stop offset="1" stop-color="#82130f"/>
+</linearGradient>
+<path id="body" d="M15 23L67 15 44 13 200 9 171 6 386 8 486 5 456 9 511 13 478 16 501 19 455 21 488 21 501 28 494 30 516 33 470 35 508 40 501 48 486 52 505 56 479 60 506 61 489 68 499 70 486 76 508 80 474 80 480 85 408 85 452 90 362 89 310 94 245 91 163 96 182 92 48 98 81 93 9 92 45 85 17 83 26 79 6 75 63 72 24 71 41 69 12 64 25 57 13 53 33 51 11 49 47 45 4 43 32 37 21 34 57 29 10 27 94 20Z"/>
+<clipPath id="cut"><use href="#body"/></clipPath>
+</defs>
+<g filter="url(#rough)">
+<use href="#body" fill="url(#color)"/>
+<path stroke="#ca3325" fill="none" stroke-width="2" d="M55 11L283 5 M280 4L435 5M28 98L204 95M307 94L472 90M412 8L510 5M480 83L510 86M22 48L97 44M15 65L65 62"/>
+<path fill="none" stroke="#3d0a0a" stroke-width="1.2" opacity=".65" d="M32 27L110 21M382 79L487 77M10 80L168 75M29 83L192 81M405 16L491 14"/>
+<g clip-path="url(#cut)"><path opacity=".19" filter="url(#grain)" d="M0 0H520V105H0Z"/></g></g></svg>

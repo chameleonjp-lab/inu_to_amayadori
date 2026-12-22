@@ -1,0 +1,34 @@
+/* BAD routes are read at the player's pace. No stage targets. */
+#props [class^=bx-]{background-size:cover;background-position:center;background-repeat:no-repeat;pointer-events:none}
+.bx-glint{left:33%;width:3%;top:49%;height:25%;background:linear-gradient(transparent,#ffdb8b);filter:blur(3px);transform-origin:bottom;animation:bxView .65s both}
+#props .bx-water{background:url(../art/current.webp) center/cover;opacity:.83;mask:linear-gradient(transparent,#000 51%);animation:bxWater .96s ease-out both}
+@keyframes bxWater{from{translate:0 88%}}
+@keyframes bxView{from{opacity:0}}
+#props .bx-beam{inset:13% 18% 25% 2%;background:radial-gradient(ellipse,#fac88490,transparent 61%);mix-blend-mode:screen}
+#props .bx-steam{inset:16% 2% 6%;background:radial-gradient(ellipse,#b3d1dd72,transparent 65%);filter:blur(7px);animation:bxBreath 4s ease-in-out infinite}
+@keyframes bxBreath{50%{scale:1.12;opacity:.68}}
+[data-scene=bad5] .rise{display:none}
+#app[data-scene=bad5]:is([data-line="10"],[data-line="13"]) .guest2{display:none}
+#app[data-scene=bad5] .highTide{top:54%;opacity:.75}
+#app[data-scene=bad9]:is([data-line="30"],[data-line="31"]) .visitor{width:14%;left:45%;bottom:37%}
+#props .bx-night{background:#030713d9;animation:bxView .64s both}
+#app[data-scene=bad11] .hallInset .visitor{width:58%;left:22%}
+#app[data-scene=bad12][data-line="23"] .crack .openingView{transform-origin:left;scale:.26 1}
+#app[data-scene=bad10] .fabric{display:none}
+/* The only light left is the weave of the wet blue cloth. */
+#app.cold[data-scene=bad10][data-art=black] #lighting{
+ background:
+  radial-gradient(ellipse 45% 52% at 50% 42%,transparent 9%,#02050ae0 80%,#000 100%),
+  repeating-linear-gradient(13deg,#42627a1c 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(103deg,#7792af14 0 1px,#02081533 1px 3px),
+  radial-gradient(ellipse at 45% 36%,#13293b,#050c17 59%);
+}
+#props .bx-dim{background:#010306ad;animation:bxView 1.2s}
+#props .bx-night,#props .bx-dim,#props .bx-water{inset:0}
+#app[data-scene=bad4] .lastDigit{color:#f6a495}
+#app[data-scene=bad4] .sceneCaption{top:77%}
+#app[data-scene=bad9][data-line="21"] .plate{filter:brightness(.72)}
+#app[data-scene=bad12][data-line="22"] .openingView{transform-origin:left;scale:.34 1}
+#app[data-scene=bad13][data-line="15"] .plate{filter:brightness(.55)}
+#app[data-scene=bad11]:is([data-line="15"],[data-line="26"]) .plate{filter:brightness(.72)}
+#app[data-scene=bad5]:is([data-line="9"],[data-line="13"]) .guest2{opacity:.15}

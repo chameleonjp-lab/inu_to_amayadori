@@ -1,0 +1,262 @@
+/* A chapter remains readable across interruptions. The drawing is allowed to
+   shrink, but never so far that a gesture has nowhere to start. */
+#app #vision #caption {
+  min-width:0;
+  max-height:min(58dvh, calc(100dvh - max(184px,var(--top))));
+  overscroll-behavior:contain;
+  overflow:auto;
+  scrollbar-width:thin;
+  padding-top:3px;
+}
+#vision #caption > * { flex-shrink:0 }
+#vision #caption #speech {
+  line-break:strict;
+  overflow-wrap:break-word;
+  word-break:normal;
+  text-wrap:pretty;
+  min-height:3.45em;
+  font-kerning:normal;
+  padding-block:5px 10px;
+  margin-bottom:4px;
+}
+#vision #caption #vCue {
+  font:400 clamp(13px,3.45vw,15px)/1.5 "Hiragino Sans","Yu Gothic",sans-serif;
+  color:#e2c5a6;
+  letter-spacing:.045em;
+  border-left:2px solid #be9366;
+  padding:1px 10px;
+  margin-block:3px 5px;
+}
+#app #vision #caption :is(#vAction,#vHold,#vAlt) {
+  min-height:46px;
+  margin-top:2px;
+  padding-block:8px;
+  transition:opacity .18s,background-color .2s;
+}
+#app #vision #caption .verbs :is(#vHold,#vAlt) {
+  border-color:#a5875d;
+  color:#ffe4b1;
+  background:linear-gradient(90deg,#64452f8c var(--progress),#1a1410db var(--progress));
+}
+#app #vision[data-phase="act"] #caption :is(#vHold,#vAlt) {
+  box-shadow:inset 0 0 18px #b7804213;
+}
+#app #caption .credits { gap:3px; align-items:center }
+#app #caption .credits button { min-height:44px; font-size:clamp(12px,3.45vw,14px); line-height:1.35; letter-spacing:0 }
+#app #vision #aid { min-height:1.94em; text-wrap:balance; }
+#app #caption #vAction.settling,#app #careNext.settling,#app #vHold.settling { opacity:.52 }
+#app #vision[data-phase="read"] #studio {touch-action:manipulation}
+#app #operation{pointer-events:none;min-width:88px;padding:7px 10px}
+#app #vision[data-phase="touch"] #operation{background:#100e09dc}
+#app #vision #caption .verbs button:focus-visible{outline-offset:-3px}
+#app #play #page:has(#task) .readBar { gap:5px; display:flex; flex-wrap:wrap; justify-content:space-between }
+#app #page:has(#task) .readBar button {
+  min-height:44px;
+  font-size:clamp(13px,3.55vw,16px);
+  line-height:1.4;
+  letter-spacing:.02em;
+  padding:4px 5px;
+  white-space:nowrap;
+}
+#app #careAssist {color:#ffe3b5;border-bottom:1px solid #987441}
+#app .toweling .towel { rotate:var(--rag,5deg); filter:drop-shadow(0 4px 4px #12060466); transform:translate(-50%,-47%) scale(.91) }
+#app .toweling .droplet.gone::before {
+  content:"";
+  position:absolute;
+  width:54px;
+  height:66px;
+  background:radial-gradient(ellipse,#09090bbb,transparent 67%);
+}
+#app .toweling.ear-last .droplet:not(.gone) {
+  filter:drop-shadow(0 0 6px #e1f1fd88)
+}
+#app .toweling.ear-last .droplet:not(.gone)::after {
+  content:"耳の後ろ";
+  position:absolute;
+  width:6.2em;
+  height:auto;
+  left:50%;
+  top:calc(100% + 8px);
+  transform:translate(-50%,0);
+  font:400 13px/1.7 "Hiragino Sans",sans-serif;
+  color:#fdfaf2;
+  background:#091016e0;
+  text-align:center;
+  border:0;
+  border-radius:2px;
+  letter-spacing:.04em;
+  animation:none;
+}
+#app #careBox .grain {
+  display:block;
+  width:2.65%;
+  height:2.75%;
+  border-radius:65% 43% 71% 34%;
+  background:linear-gradient(135deg,#fff8cb,#ede4c8 39%,#c79362);
+  box-shadow:0 1px 1px #4929168a,inset 0 0 1px #fffaeb;
+  transition:opacity .16s,transform .1s;
+}
+#app #careBox .platter { top:49%;height:40% }
+#app #task.rice.success .strip {height:29%;width:12.5%;top:65%;border-radius:4% 5% 18% 15%}
+#app #task.rice:not(.formed) .rice-mound {clip-path:polygon(0 43%,12% 28%,23% 23%,41% 19%,61% 18%,78% 27%,99% 42%,100% 100%,0 100%)}
+#app #task.rice:not(.formed) .haze {opacity:.40}
+#app .tea .goal,#app .tea.filled .goal {width:68%;height:39.55%;top:35.6%;border-color:#83c1e7;box-shadow:inset 0 1px 2px #152f4e,0 1px 3px #2f5a8c}
+#app .tea.filled .goal {border-color:#fffbea;box-shadow:0 0 5px #ecc997}
+#app #careBox .brew {transition:none}
+#app #careBox .wave {top:var(--impact,62%)}
+#app #task.tea.holding .pot {transition:none}
+#app #careBox .pour path:first-child{stroke-width:var(--flow,5.5)}
+#app #careBox .pour path + path{stroke-width:calc(var(--flow,5.5) * .29)}
+#app #task.tea.pouring #careHint {color:#ffefae}
+#app #task.tea.success .brew i {animation:dip13 1.86s both}
+#app #task.tea.success.revealAgain .brew i {animation:again13 1.86s both}
+@keyframes dip13{
+  0%,21%{opacity:0;scale:1 0}
+  38%,60%{opacity:1;scale:1 1}
+  67%{scale:1 .04}
+  75%{opacity:1;scale:1 1}
+  100%{opacity:.56;scale:1 .88}
+}
+@keyframes again13{
+  0%,20%{opacity:0;scale:1 0}
+  38%,60%{opacity:1;scale:1 1}
+  67%{scale:1 .04}
+  75%{opacity:1;scale:1 1}
+  100%{opacity:.56;scale:1 .88}
+}
+#app.still #task.tea.success .brew i {animation:none;opacity:.82;scale:1 1}
+@media(max-width:360px){
+  #app #caption .credits button{gap:2px;font-size:12px}
+  #app #caption .credits button svg,#app #page:has(#task) .readBar svg{display:none}
+  #app #page:has(#task) .readBar button{padding-inline:3px;font-size:13px}
+  #app #vision #caption :is(#vAction,#vHold,#vAlt){padding-block:6px;min-height:44px}
+}
+@media(max-height:680px) and (orientation:portrait){
+  #vision #caption #speech{min-height:3.1em;line-height:1.53;padding-block:4px 6px}
+  #app #vision #caption{max-height:60dvh}
+  #app #vision #caption #vCue{margin-block:0 3px}
+  #app #operation{padding:5px 8px;min-width:78px;font-size:12px}
+}
+@media(min-aspect-ratio:6/5) and (max-height:650px){
+  #app #vision #caption{max-height:100%;padding-block:calc(var(--top) + 48px) var(--safe)}
+}
+
+/* All care illustrations are registered to the control itself, including when
+   the user changes font size, swaps orientation or finishes by button. */
+#app .toweling .droplet{
+ translate:var(--at-x,0) var(--at-y,0);
+ transition:translate 120ms ease-out;
+}
+#app .toweling .droplet.gone{
+ opacity:1;transform:translate(-50%,-50%);filter:none;background:none;
+}
+#app .toweling .droplet.gone b{animation:none;opacity:0;transition:opacity .22s,scale .21s;scale:.13}
+#app .toweling .droplet.gone:before{
+ inset:0;width:100%;height:111%;
+ background:repeating-linear-gradient(104deg,#0a0b12d9 0 1px,#2a2220a3 1.3px 2.5px,#0e101ba6 3.2px 4.2px);
+ mask-image:radial-gradient(ellipse,#000c,transparent 69%);backdrop-filter:brightness(.66) saturate(.58);
+}
+#app .toweling .towel{
+ display:block;visibility:hidden;transition:scale .18s,filter .25s,opacity .19s,visibility 0s .24s;
+ opacity:0;scale:1.05;z-index:4;
+}
+#app .toweling .towel.moving{
+ transition:scale .13s,filter .13s,opacity .13s;opacity:.98;scale:.86 .79;
+ filter:drop-shadow(1px 2px 2px #13060785);visibility:visible;
+}
+#app .toweling .earFold14{
+ display:none;position:absolute;left:var(--back-ear-x);top:var(--back-ear-y);
+ width:var(--ear-size);height:calc(var(--ear-size) * 1.42);
+ border-radius:76% 16% 68% 11%;background:
+ radial-gradient(ellipse at 52% 64%,#0d0804 4%,#4c2d25 21%,#5c382eb3 32%,#1e1716d6 49%,transparent 59%),
+ repeating-linear-gradient(133deg,#110f11 0 1.3px,#46322c 1.8px 2px,#14121a 3.5px);
+ transform:translate(-59%,-50%) rotate(-25deg);
+ box-shadow:inset 0 0 13px #0a0807,0 0 5px #150e0c;
+ mask-image:radial-gradient(ellipse,#000 43%,#0008 66%,transparent 80%);pointer-events:none
+}
+#app .toweling.ear-last:not(:has(.droplet:nth-child(4).gone)) .earFold14{display:block}
+#app .toweling.ear-last .droplet:nth-child(4){z-index:1}
+#app .toweling.ear-last .droplet:nth-child(4):not(.gone):after{display:block}
+#app.wiping:not(.still):not(.no-visitor-motion):has(.ear-last) #world .face{
+ rotate:-3.6deg;transform-origin:50% 90%;transition:rotate .43s ease-out
+}
+#app.wiping:not(.still):not(.no-visitor-motion):has(.ear-last) .dog-parts .ear:first-of-type,
+#app.wiping:not(.still):not(.no-visitor-motion):has(.ear-last) .dog-parts .ear:has(~ .ear){rotate:-17deg;transition:rotate .32s}
+#app.wiping:has(.left-wince) .dog-parts .ear:has(~ .ear){animation:earLeft14 .69s both}
+#app.wiping:has(.right-wince) .dog-parts .ear:last-child{animation:earRight14 .69s both}
+@keyframes earLeft14{0%{rotate:0deg}21%,30%{rotate:-34deg}100%{rotate:0deg}}
+@keyframes earRight14{0%{rotate:0deg}21%,30%{rotate:34deg}100%{rotate:0deg}}
+
+/* Scattered rice, two independent sides, then a short curled nori strip. */
+#app #task.rice:not(.formed) .rice-mound{visibility:hidden}
+#app #careBox .softRice14{
+ left:var(--mound-x,39%);width:var(--mound-w,42%);height:var(--mound-h,31%);top:57%;transform:translate(-50%,-50%) rotate(-4deg);
+ background:radial-gradient(ellipse at 42% 32%,#fff6db,#e7d7b3 68%,#987c55 97%);
+ border-radius:57% 41% 46% 51%;filter:drop-shadow(0 6px 4px #130d07ac);
+}
+#app #task.rice .grain{
+ box-shadow:0 1px 1.5px #88541e8b,inset 0 0 1px #fffcdfb3;
+ background:linear-gradient(147deg,#fff2d1,#fff8e1 42%,#d1bd95 82%,#86693e);
+}
+#app #task.rice .grain:nth-child(4n){filter:brightness(.91);height:2.99%}
+#app #task.rice .grain:nth-child(7n){filter:brightness(1.08);width:3.1%}
+#app #task.rice.formed :is(.softRice14,.grain){opacity:0!important;transition:opacity .25s}
+#app #task.rice.formed:not(.success) .rice-mound{animation:pressRice14 .27s both}
+@keyframes pressRice14{from{opacity:.13;scale:1.04 .88}to{opacity:1;scale:1}}
+#app #task.rice.success .strip{
+ top:64%;width:12.5%;height:29%;filter:drop-shadow(0 0 0 transparent) brightness(.83);
+ border-radius:5% 4% 22% 18%;animation:attach14 .67s both;
+}
+@keyframes attach14{
+ 0%{rotate:-5deg;clip-path:polygon(13% 10%,81% 0,95% 95%,9% 100%);scale:1.04 1.11}
+ 55%{rotate:2deg;clip-path:polygon(0 4%,98% 0,100% 100%,1% 100%)}
+ 100%{rotate:0deg;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);scale:1}
+}
+#app #careBox .strip{transition:left .24s,top .24s,filter .23s,transform .26s}
+#app #task.unroll #careBox .strip{transition:transform .14s}
+#app #task.rice .nori-shadow{transition:left .2s,top .2s}
+#app #task.rice.unroll .nori-shadow{opacity:.47;transition:none;translate:0 3px}
+
+/* A steady target on the glaze, an independent paw, and a fresh bowl. */
+#app #task.tea .goal{border:2px solid #6995bc;opacity:.94}
+#app #task.tea.filled .goal{border-color:#96ccea;outline:1px solid #f2cc6f}
+#app #task.tea.pouring .brew{background:radial-gradient(ellipse at 42% 45%,#f7cd7d,#995417 34%,#6b2f08 77%,#bc792a)}
+#app #task .shyPaw14{
+ width:27%;height:42%;top:-15%;left:12%;background:url(../art/wet-paw.webp) left 73% / 208% auto no-repeat;
+ filter:brightness(.8) sepia(.22);clip-path:polygon(16% 0,62% 0,71% 19%,77% 45%,84% 52%,87% 67%,84% 78%,70% 85%,38% 86%,13% 74%,11% 56%,20% 38%);
+ transition:translate .49s ease-out
+}
+#app #task.tea.spilled .shyPaw14{translate:0 -56%;transition:translate .16s ease-out}
+#app #task.tea .dampCloth14,#app #task.tea .newCup14{visibility:hidden}
+#app #task.tea.spilled .dampCloth14{
+ visibility:visible;width:29%;height:43%;object-fit:contain;left:38%;bottom:-13%;animation:dryTea14 1.12s both
+}
+#app #task.tea.spilled .newCup14{
+ visibility:visible;width:36%;height:51%;left:10.8%;top:43%;background:url(../art/tea-bowl.webp) center/100% 100%;animation:replaceCup14 1.15s both
+}
+#app #task.tea.spilled .puddle{animation:absorb14 .95s both}
+#app #task.tea.spilled .bowl{animation:outCup14 .7s both}
+@keyframes outCup14{0%,53%{translate:0}100%{translate:-145% -26%;rotate:-7deg}}
+@keyframes replaceCup14{0%,66%{translate:-152% 0}100%{translate:0}}
+@keyframes dryTea14{0%,22%{translate:0 110%}42%,65%{translate:-17% -15%}85%,100%{translate:64% 105%}}
+@keyframes absorb14{0%{scale:.1;opacity:.31}37%{scale:1.16;opacity:1}96%,100%{scale:.44;opacity:0}}
+#app.still #task.tea.spilled.changed14 .bowl{visibility:hidden}
+#app #task.tea.success .lastDrop14{
+ left:27.4%;top:var(--impact,60%);width:2%;height:5%;border-radius:56%;
+ background:radial-gradient(circle at 42% 25%,#ffe8a5 12%,#b66a19 43%,#551c03);
+ animation:lastDrop14 .36s both;opacity:0
+}
+@keyframes lastDrop14{0%{opacity:0;translate:0 -230%}15%,52%{opacity:1}65%{translate:0 0;opacity:.8}100%{opacity:0;scale:2 .3}}
+#app #task.tea.success.revealAgain .brew i{animation:lag14 1.77s both}
+@keyframes lag14{
+ 0%,16%{opacity:0;scale:1 .1}
+ 35%,68%{opacity:1;scale:1 1}
+ 74%{opacity:1;scale:1 .04}
+ 83%,100%{opacity:.89;scale:1 1}
+}
+#app #task.tea.success.waterStill .brew i{opacity:.88;scale:1 1;animation:none}
+#app.still #task.tea.success .lastDrop14{display:none}
+#app.still #task .grain,#app.still .toweling .towel{transition:none}
+#app.still #task :is(.rice-mound,.strip,.dampCloth14,.newCup14,.bowl){animation:none}
+#app.still #task.tea.spilled .newCup14{display:none}
+#app.still #task.tea.spilled.changed14 .newCup14{display:block}
